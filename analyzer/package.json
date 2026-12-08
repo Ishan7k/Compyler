@@ -1,0 +1,13 @@
+{
+  "name": "compyler-analyzer",
+  "version": "1.0.0",
+  "description": "Deterministic Java AST pattern recognizer and prerequisite DAG mastery engine for Compyler",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node test/runTests.js"
+  },
+  "dependencies": {
+    "tree-sitter": "^0.21.1",
+    "tree-sitter-java": "^0.21.0"
+  }
+}

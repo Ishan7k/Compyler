@@ -1,0 +1,16 @@
+{
+  "curriculumDAG": [
+    { "id": "arrays_iteration", "name": "Basic Array Iteration", "prerequisites": [] },
+    { "id": "prefix_sum", "name": "Prefix Sum Accumulation", "prerequisites": ["arrays_iteration"] },
+    { "id": "two_pointers", "name": "Two-Pointer Converging Pointers", "prerequisites": ["arrays_iteration"] },
+    { "id": "sliding_window", "name": "Sliding Window Optimization", "prerequisites": ["two_pointers"] },
+    { "id": "binary_search", "name": "Binary Search (Divide & Conquer)", "prerequisites": ["arrays_iteration"] },
+    { "id": "hash_lookup", "name": "Hashing (O(1) Lookup)", "prerequisites": ["arrays_iteration"] },
+    { "id": "stack_basics", "name": "Stack & LIFO Traversal", "prerequisites": ["arrays_iteration"] },
+    { "id": "greedy_sorting", "name": "Sorting & Greedy Choice", "prerequisites": ["arrays_iteration"] },
+    { "id": "recursion_basics", "name": "Direct Recursion", "prerequisites": [] },
+    { "id": "backtracking", "name": "Backtracking (Decision Tree)", "prerequisites": ["recursion_basics"] },
+    { "id": "memoization_dp", "name": "Memoization (Top-Down DP)", "prerequisites": ["recursion_basics"] },
+    { "id": "tabulation_dp", "name": "Tabulation (Bottom-Up DP)", "prerequisites": ["memoization_dp", "arrays_iteration"] }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "disclaimer": {
+    "title": "Honesty & Skill Assessment Disclaimer",
+    "message": "Your responses must be 100% genuine and completed without external help, AI tools, or copy-pasting. Compyler uses this baseline to personalize your DSA Prerequisite DAG and recommend the right starting concepts for your actual skill level.",
+    "acknowledgmentLabel": "I confirm my answers will be 100% honest so Compyler can personalize my learning path."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Java Syntax",
+      "difficulty": "Beginner",
+      "prompt": "What is the correct way to get the number of elements in a Java integer array `int[] nums`?",
+      "options": [
+        "nums.size()",
+        "nums.length()",
+        "nums.length",
+        "len(nums)"
+      ],
+      "correctIndex": 2,
+      "explanation": "In Java, arrays have a public final field `length` (not a method), whereas collections like ArrayList use `size()`."
+    },
+    {
+      "id": "q2",
+      "topic": "Loop Complexity",
+      "difficulty": "Beginner",
+      "prompt": "What is the worst-case time complexity of checking every pair `(i, j)` in an array of size `n` using two nested `for` loops?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Two nested loops each scanning up to n elements execute approximately n*(n-1)/2 iterations, which is O(n^2)."
+    },
+    {
+      "id": "q3",
+      "topic": "Two-Pointer Technique",
+      "difficulty": "Intermediate",
+      "prompt": "Why does the converging Two-Pointer technique (`left = 0, right = n - 1`) work in O(n) for finding a pair sum in a sorted array?",
+      "options": [
+        "Because sorting happens automatically inside a while loop",
+        "Because comparing `arr[left] + arr[right]` lets us discard an entire row/column of pairs on every step",
+        "Because it stores every element in a recursive call stack",
+        "Because Java arrays are hash-indexed internally"
+      ],
+      "correctIndex": 1,
+      "explanation": "When the sum is too small, moving `left++` increases the sum; when too large, moving `right--` decreases it, visiting each index at most once."
+    },
+    {
+      "id": "q4",
+      "topic": "Hashing & Lookup",
+      "difficulty": "Intermediate",
+      "prompt": "Which Java collection provides O(1) average-time `containsKey` lookup for solving Two Sum in a single pass?",
+      "options": [
+        "LinkedList<Integer>",
+        "TreeSet<Integer>",
+        "HashMap<Integer, Integer>",
+        "PriorityQueue<Integer>"
+      ],
+      "correctIndex": 2,
+      "explanation": "`HashMap` uses hashing to achieve O(1) average-time insertions and lookups, whereas `TreeSet` is O(log n)."
+    },
+    {
+      "id": "q5",
+      "topic": "Binary Search",
+      "difficulty": "Intermediate",
+      "prompt": "Why do Java developers write `int mid = low + (high - low) / 2;` instead of `(low + high) / 2`?",
+      "options": [
+        "It makes the loop run in O(1) time",
+        "It prevents integer overflow when `low + high` exceeds `Integer.MAX_VALUE`",
+        "Java does not allow parentheses around `low + high`",
+        "It automatically sorts the array"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adding two large positive integers can overflow 32-bit signed `int`; `low + (high - low) / 2` stays within bounds."
+    },
+    {
+      "id": "q6",
+      "topic": "Recursion & DP",
+      "difficulty": "Advanced",
+      "prompt": "What transforms naive O(2^n) recursive Fibonacci into O(n) Top-Down Dynamic Programming?",
+      "options": [
+        "Replacing `int` with `long`",
+        "Caching previously computed subproblem results in a memo array or map before making recursive calls",
+        "Removing the base case `if (n <= 1)`",
+        "Calling `fib(n - 1)` twice instead of `fib(n - 2)`"
+      ],
+      "correctIndex": 1,
+      "explanation": "Memoization stores each state `memo[n]` on first computation so overlapping subproblems are returned in O(1) on subsequent calls."
+    }
+  ]
+}

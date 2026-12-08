@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+frontend/dist/
+
+# Environment secrets & machine-specific paths
+.env
+backend/.env
+*.local
+
+# Runtime fallback store & logs
+backend/data/store.json
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
