@@ -101,7 +101,7 @@ export default function WelcomePage({ currentUser, dagStatus }) {
                 className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition"
               >
                 <GitBranch className="w-4 h-4 text-cyan-400" />
-                View Mastery DAG
+                View Pathway Tree
               </Link>
             </div>
           )}

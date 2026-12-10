@@ -11,11 +11,13 @@ async function connectDatabase() {
   }
 
   try {
+    const isAtlasSrv = uri.startsWith('mongodb+srv://');
     await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 2500,
+      serverSelectionTimeoutMS: isAtlasSrv ? 10000 : 3000,
     });
     mongoConnected = true;
-    console.log(`Connected to MongoDB: ${uri}`);
+    const safeUri = uri.replace(/\/\/([^:]+):([^@]+)@/, '//***:***@');
+    console.log(`Connected to MongoDB: ${safeUri}`);
     return true;
   } catch (err) {
     mongoConnected = false;

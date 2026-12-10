@@ -102,6 +102,15 @@ async function executeWithDocker({ studentCode, problem, testCases }) {
         );
       }
 
+      const combinedErr = `${runResult.stderr || ''}\n${runResult.error.message || ''}`;
+      if (
+        /dockerDesktopLinuxEngine|Cannot connect to the Docker daemon|is the docker daemon running|manually paused|error during connect|Error response from daemon/i.test(
+          combinedErr
+        )
+      ) {
+        throw new Error('Docker Desktop daemon is unavailable or paused.');
+      }
+
       const code = runResult.error.code;
       const isCompileError =
         code === 200 || runResult.stdout.includes('__COMPYLER_COMPILE_ERR__');

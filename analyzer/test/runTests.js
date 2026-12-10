@@ -307,6 +307,24 @@ runTest('11. Prefix Sum Accumulation (Running Sum)', () => {
   const analysis = analyzeJavaCode(code);
   assert.strictEqual(analysis.patternId, 'PREFIX_SUM');
   assert.strictEqual(analysis.dagNodeId, 'prefix_sum');
+
+  const scalarAccCode = `
+    class Solution {
+      public int[] runningSum(int[] nums) {
+        int res[] = new int[nums.length];
+        int sum = 0;
+        for (int i = 0; i < nums.length; i++) {
+          int curr = nums[i];
+          sum += curr;
+          res[i] = sum;
+        }
+        return res;
+      }
+    }
+  `;
+  const analysis2 = analyzeJavaCode(scalarAccCode);
+  assert.strictEqual(analysis2.patternId, 'PREFIX_SUM');
+  assert.strictEqual(analysis2.dagNodeId, 'prefix_sum');
 });
 
 // 12. Greedy + Sorting

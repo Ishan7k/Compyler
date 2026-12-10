@@ -1,0 +1,383 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 5 >>
+endobj
+4 0 obj
+<< /Length 6956 >>
+stream
+BT /F2 18 Tf 0.19 0.18 0.51 rg 46.0 792.0 Td (Compyler  -  Project & Viva Master Guide) Tj ET
+0.31 0.27 0.90 RG 1.5 w 46 784 m 549 784 l S
+0.93 0.95 1.00 rg 46 752.5 503 23.5 re f
+0.31 0.27 0.90 rg 46 752.5 3 23.5 re f
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 762.0 Td (Compyler: Compass Your Coding Journey) Tj ET
+0.93 0.95 1.00 rg 46 696.0 503 50.5 re f
+0.31 0.27 0.90 rg 46 696.0 3 50.5 re f
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 732.5 Td (A plain-English, end-to-end guide for you and your group members to understand,) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 719.0 Td (divide, demo, and confidently defend every part of Compyler in front of your project) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 705.5 Td (guide and external examiners.) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 676 m 549 676 l S
+0.31 0.27 0.90 rg 46 657.0 3.5 14 re f
+BT /F2 13 Tf 0.12 0.11 0.29 rg 56.0 660.0 Td (1. The Core Vision \(Your 30-Second Elevator Pitch\)) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 640.0 Td (What problem does Compyler solve?) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 623.0 Td (Traditional online judges \(like LeetCode or HackerRank\) are black-box I/O matchers: if your) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 609.0 Td (Java code passes sample test cases, you get Accepted \(AC\) - whether you wrote an optimal) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 595.0 Td (O\(n\) Two-Pointer solution or a slow O\(n^2\) brute-force nested loop.) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 578.0 Td (What does Compyler do differently?) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 561.0 Td (Compyler decouples evaluation into two simultaneous pipelines whenever a student clicks) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 547.0 Td (Submit:) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 530.0 Td (1. Functional Correctness Pipeline: Compiles and executes the Java code inside an) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 516.5 Td (ephemeral, resource-capped Docker container \(1.0 vCPU, 256 MB RAM, --network=none, 2.0s) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 503.0 Td (timeout\) to produce standard judge verdicts \(AC, WA, TLE, MLE, CE, RE\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 487.5 Td (2. Structural Pattern Pipeline: Parses the student's Java source code using Tree-sitter) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 474.0 Td (\(tree-sitter-java\) to build an Abstract Syntax Tree \(AST\) and deterministically) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 460.5 Td (identify which algorithmic pattern they actually used - completely independent of) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 447.0 Td (variable names or formatting.) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 431.5 Td (This structural diagnosis updates the student's 12-concept DSA Prerequisite DAG \(Directed) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 417.5 Td (Acyclic Graph\), unlocks advanced topics only when prerequisites are mastered optimally, and) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 403.5 Td (gives an on-demand Detailed Code Review.) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 382.5 m 549 382.5 l S
+0.31 0.27 0.90 rg 46 363.5 3.5 14 re f
+BT /F2 13 Tf 0.12 0.11 0.29 rg 56.0 366.5 Td (2. Complete Tech Stack \(And Why We Chose Each Tool\)) Tj ET
+0.19 0.18 0.51 rg 46 334.5 503 22 re f
+0.80 0.84 0.88 RG 0.5 w 46 334.5 503 22 re S
+BT /F2 8.8 Tf 1 1 1 rg 51.0 344.5 Td (Layer) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 334.5 m 156.0 356.5 l S
+BT /F2 8.8 Tf 1 1 1 rg 161.0 344.5 Td (Technology Used) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 334.5 m 301.0 356.5 l S
+BT /F2 8.8 Tf 1 1 1 rg 306.0 344.5 Td (Why It Was Chosen \(Viva Answer\)) Tj ET
+0.80 0.84 0.88 RG 0.5 w 46 288.5 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 322.5 Td (Frontend UI) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 288.5 m 156.0 334.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 322.5 Td (React 18 + Vite + Tailwind) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 310.5 Td (CSS) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 288.5 m 301.0 334.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 322.5 Td (Fast SPA tooling; Tailwind enables a clean) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 310.5 Td (dark-mode developer IDE aesthetic without generic) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 298.5 Td (template styling.) Tj ET
+0.97 0.98 0.99 rg 46 242.5 503 46 re f
+0.80 0.84 0.88 RG 0.5 w 46 242.5 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 276.5 Td (Routing) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 242.5 m 156.0 288.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 276.5 Td (React Router) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 264.5 Td (\(react-router-dom\)) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 242.5 m 301.0 288.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 276.5 Td (Clean multi-page separation \(/, /login, /welcome,) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 264.5 Td (/quiz, /problems, /solve/:problemId, /dag,) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 252.5 Td (/profile\).) Tj ET
+0.80 0.84 0.88 RG 0.5 w 46 196.5 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 230.5 Td (Code Editor) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 196.5 m 156.0 242.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 230.5 Td (Monaco Editor) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 218.5 Td (\(@monaco-editor/react\)) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 196.5 m 301.0 242.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 230.5 Td (The exact editor core used in VS Code - supports) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 218.5 Td (Java syntax highlighting and custom keydown/paste) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 206.5 Td (event interception for Strict Guard.) Tj ET
+0.97 0.98 0.99 rg 46 150.5 503 46 re f
+0.80 0.84 0.88 RG 0.5 w 46 150.5 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 184.5 Td (Graph Visualization) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 150.5 m 156.0 196.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 184.5 Td (React Flow \(@xyflow/react\)) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 150.5 m 301.0 196.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 184.5 Td (Renders the 12-node DSA Prerequisite DAG) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 172.5 Td (interactively with color-coded mastery states and) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 160.5 Td (animated prerequisite edges.) Tj ET
+0.80 0.84 0.88 RG 0.5 w 46 104.5 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 138.5 Td (Backend API) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 104.5 m 156.0 150.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 138.5 Td (Node.js + Express.js) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 104.5 m 301.0 150.5 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 138.5 Td (Keeps the entire backend + AST analyzer in one) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 126.5 Td (unified JavaScript stack and handles concurrent) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 114.5 Td (dual-pipeline execution via Promise.all.) Tj ET
+0.85 0.88 0.92 RG 0.5 w 46 36 m 549 36 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46 24 Td (Compyler - Project & Viva Master Guide   |   Page 1 of 5) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 7083 >>
+stream
+0.97 0.98 0.99 rg 46 756.0 503 46 re f
+0.80 0.84 0.88 RG 0.5 w 46 756.0 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 790.0 Td (Database) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 756.0 m 156.0 802.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 790.0 Td (MongoDB + Mongoose) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 756.0 m 301.0 802.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 790.0 Td (Stores User profiles, quiz calibration, mastery) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 778.0 Td (maps, and Submission logs \(with a graceful local) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 766.0 Td (JSON fallback if MongoDB is offline\).) Tj ET
+0.80 0.84 0.88 RG 0.5 w 46 710.0 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 744.0 Td (Authentication) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 710.0 m 156.0 756.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 744.0 Td (JWT \(jsonwebtoken\) +) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 732.0 Td (bcryptjs) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 710.0 m 301.0 756.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 744.0 Td (Stateless token auth with salted bcrypt password) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 732.0 Td (hashing, plus a one-click Demo Student) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 720.0 Td (\(student_01\) endpoint for smooth live demos.) Tj ET
+0.97 0.98 0.99 rg 46 664.0 503 46 re f
+0.80 0.84 0.88 RG 0.5 w 46 664.0 503 46 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 698.0 Td (AST Analyzer) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 664.0 m 156.0 710.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 698.0 Td (Tree-sitter +) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 686.0 Td (tree-sitter-java) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 664.0 m 301.0 710.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 698.0 Td (Real compiler-grade Concrete/Abstract Syntax Tree) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 686.0 Td (parser \(used by GitHub, Neovim, Zed\) that lets us) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 674.0 Td (walk Java AST nodes deterministically.) Tj ET
+0.80 0.84 0.88 RG 0.5 w 46 594.0 503 70 re S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 51.0 652.0 Td (Code Sandbox) Tj ET
+0.80 0.84 0.88 RG 0.5 w 156.0 594.0 m 156.0 664.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 652.0 Td (Docker) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 161.0 640.0 Td (\(eclipse-temurin:22-jdk-alpine\)) Tj ET
+0.80 0.84 0.88 RG 0.5 w 301.0 594.0 m 301.0 664.0 l S
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 652.0 Td (Isolates untrusted student code using Linux) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 640.0 Td (cgroups \(--memory=256m, --cpus=1.0,) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 628.0 Td (--pids-limit=64, --network=none\) and non-root) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 616.0 Td (sandboxuser, with Judge0 Cloud and local JDK) Tj ET
+BT /F1 8.8 Tf 0.15 0.20 0.28 rg 306.0 604.0 Td (fallbacks.) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 570 m 549 570 l S
+0.31 0.27 0.90 rg 46 551.0 3.5 14 re f
+BT /F2 13 Tf 0.12 0.11 0.29 rg 56.0 554.0 Td (3. End-to-End User Journey \(Multi-Page Flow\)) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 534.0 Td (1. / - Landing Page \(LandingPage.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 518.5 Td (* Introduces Compyler's Dual-Pipeline concept to first-time visitors.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 503.0 Td (* Includes an Interactive AST Preview where visitors toggle between Brute Force O\(n^2\)) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 489.5 Td (and Two-Pointer O\(n log n\) to see how traditional judges stop at AC while Compyler) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 476.0 Td (diagnoses optimality.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 460.5 Td (2. /login - Authentication \(LoginPage.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 445.0 Td (* Students can Sign In, Register a new account, or click Continue as Demo Student) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 431.5 Td (\(student_01\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 416.0 Td (3. /welcome - Trust & Honesty Welcome \(WelcomePage.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 400.5 Td (* Greets the user by name, explains Compyler's honesty-first philosophy, shows their) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 387.0 Td (current skill/mastery snapshot, and directs unassessed users to the Diagnostic Skill) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 373.5 Td (Check.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 358.0 Td (4. /quiz - Diagnostic Onboarding Quiz \(QuizPage.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 342.5 Td (* Starts with a mandatory Honesty & Integrity Disclaimer checkbox \(cannot submit without) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 329.0 Td (acknowledging it\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 313.5 Td (* Grades 6 Java syntax, complexity, and DP questions \(backend/data/quizQuestions.json\) on) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 300.0 Td (the server \(POST /api/quiz/submit\) into Beginner \(0-2\), Intermediate \(3-4\), or Advanced) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 286.5 Td (\(5-6\) and recommends a starting DAG topic.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 271.0 Td (5. /problems - Problem Explorer \(ProblemsPage.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 255.5 Td (* LeetCode-style searchable, filterable table of all 12 curated Java problems) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 242.0 Td (\(backend/data/problems.json\) showing mastery status \(Mastered, Suboptimal, Unlocked,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 228.5 Td (Locked\) and the Adaptive Tutor's next recommended problem.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 213.0 Td (6. /solve/:problemId - Resizable Coding Lab \(SolvePage.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 197.5 Td (* Draggable split panes: Drag horizontally between Description and Editor, and vertically) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 184.0 Td (between Editor and Console.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 168.5 Td (* Strict Guard \(Anti-Copy-Paste\): Toggleable assessment mode that blocks Ctrl+V / Cmd+V,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 155.0 Td (DOM paste, and right-click context menu, while counting pasteAttempts and tabSwitches.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 139.5 Td (* Dual-Pipeline Output \(DualPipelinePanel.jsx\): Displays Functional Judge) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 126.0 Td (\(AC/WA/CE/TLE/RE + per-case results + Runner: docker\) alongside AST Pattern & Mastery) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 112.5 Td (\(detected pattern, complexity, line-number AST evidence, collapsible AST signals, and) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 99.0 Td (Detailed Review button\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 83.5 Td (* Detailed Code Review Drawer \(DetailedReviewDrawer.jsx\): On-demand 3-part review \(What) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 70.0 Td (You Did, Where You Stand, What Could Be Better\).) Tj ET
+0.85 0.88 0.92 RG 0.5 w 46 36 m 549 36 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46 24 Td (Compyler - Project & Viva Master Guide   |   Page 2 of 5) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 5960 >>
+stream
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 792.0 Td (7. /dag - 12-Concept Mastery DAG \(DagGraphView.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 776.5 Td (* Interactive dependency graph colored Green \(Mastered\), Amber \(Needs Optimization -) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 763.0 Td (solved via Brute Force\), Cyan \(Unlocked\), or Muted Gray \(Locked - prerequisite not yet) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 749.5 Td (mastered\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 734.0 Td (8. /profile - Profile & Progress Tracker \(ProfilePage.jsx\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 718.5 Td (* Displays user details, calibrated Diagnostic Level + Retake Skill Check, Concepts) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 705.0 Td (Mastered \(X / 12\), Acceptance Rate, Strict Verified count \(Strict Guard ON with 0 paste) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 691.5 Td (attempts\), full Submission History table, Reset Progress, and Sign Out.) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 672 m 549 672 l S
+0.31 0.27 0.90 rg 46 653.0 3.5 14 re f
+BT /F2 13 Tf 0.12 0.11 0.29 rg 56.0 656.0 Td (4. How the Engineering Actually Works \(Under the Hood\)) Tj ET
+BT /F2 11 Tf 0.20 0.25 0.33 rg 46.0 632.0 Td (A. Why Student Code Isn't Polluted by the Test Harness \(javaHarness.js\)) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 616.0 Td (Students write clean LeetCode-style class Solution { ... } methods \(not boilerplate Scanner) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 602.0 Td (input parsing\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 585.0 Td (* When submitted to POST /api/submit:) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 569.5 Td (1. Pipeline 2 \(analyzeJavaCode\) receives only the student's raw class Solution code - so) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 556.0 Td (the test runner loop never interferes with AST loop-depth counting.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 540.5 Td (2. Pipeline 1 \(executeWithDocker\) passes the code through buildRunnableJavaSource\(\) in) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 527.0 Td (backend/src/services/javaHarness.js, which extracts import statements to the top,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 513.5 Td (removes any extra public modifier on Solution, and wraps it with a public class Main) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 500.0 Td (that invokes all test cases printing __COMPYLER_CASE_0__:<output>.) Tj ET
+BT /F2 11 Tf 0.20 0.25 0.33 rg 46.0 480.5 Td (B. Single-Container Ephemeral Docker Execution \(dockerRunner.js\)) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 464.5 Td (For every run/submit:) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 447.5 Td (1. Backend creates an isolated temporary folder in os.tmpdir\(\) and writes Main.java.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 432.0 Td (2. Runs one ephemeral container \(docker run --rm --network=none --memory=256m --cpus=1.0) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 418.5 Td (--pids-limit=64 -v <tempDir>:/sandbox compyler-java-runner sh -c ...\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 403.0 Td (* Compiles with javac Main.java \(if compilation fails, exits with custom code 200 -> CE\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 387.5 Td (* Runs with timeout 2 java -Xmx256m Main \(if >2s, timeout exits 124/143 -> TLE; if OOM) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 374.0 Td (137/OutOfMemoryError -> MLE; other crash -> RE\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 358.5 Td (3. Parses __COMPYLER_CASE_i__: stdout lines to return AC or WA, and deletes the temporary) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 345.0 Td (folder in a finally block.) Tj ET
+BT /F2 11 Tf 0.20 0.25 0.33 rg 46.0 325.5 Td (C. Deterministic Tree-sitter Java AST Classification \(astAnalyzer.js\)) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 309.5 Td (Instead of fragile regex matching or expensive/unpredictable LLM calls, astAnalyzer.js) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 295.5 Td (parses Java into a syntax tree and checks structural rules:) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 278.5 Td (* Loop Nesting Depth: Counts nested for_statement, enhanced_for_statement,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 265.0 Td (while_statement, and do_statement -> depth >= 2 flags BRUTE_FORCE_NESTED_LOOP \(O\(n^2\)\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 249.5 Td (* Two-Pointer vs. Sliding Window:) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 234.0 Td (* Two-Pointer Converging: Loop condition compares two distinct variables where one) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 220.5 Td (increments \(++/+=\) and the other decrements \(--/-=\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 205.0 Td (* Sliding Window: Outer loop advances a forward pointer while an inner while loop) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 191.5 Td (increments a separate outer-scoped pointer in the same direction \(never misclassified) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 178.0 Td (as brute force!\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 162.5 Td (* Binary Search: Loop computes a midpoint \(/ 2, >>> 1, >> 1\) and assigns a condition) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 149.0 Td (bound using that midpoint variable.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 133.5 Td (* Prefix Sum vs. Bottom-Up DP Tabulation:) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 118.0 Td (* Prefix Sum: Loop assigns arr[i] = arr[i - 1] + ... \(single shifted self-read\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 102.5 Td (* Tabulation DP: Loop assigns arr[i] = ... reading >= 2 prior states \(e.g., dp[i - 1] and) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 89.0 Td (dp[i - 2]\) or using Math.max/Math.min over prior DP states.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 73.5 Td (* Recursion vs. Backtracking vs. Memoization DP:) Tj ET
+0.85 0.88 0.92 RG 0.5 w 46 36 m 549 36 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46 24 Td (Compyler - Project & Viva Master Guide   |   Page 3 of 5) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5997 >>
+stream
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 792.0 Td (* Checks method_invocation calling the enclosing method name \(isRecursive\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 776.5 Td (* With memo[] array or HashMap read/write -> MEMOIZATION_DP.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 761.0 Td (* With a loop or .add\(\)/.remove\(\) state mutation -> BACKTRACKING.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 745.5 Td (* Pure self-call -> RECURSION_DIRECT.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 730.0 Td (* Hashing / Stack / Greedy Sorting: Detects HashMap/HashSet, Stack/ArrayDeque, and) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 716.5 Td (Arrays.sort/Collections.sort + single loop.) Tj ET
+BT /F2 11 Tf 0.20 0.25 0.33 rg 46.0 697.0 Td (D. The 12-Concept Prerequisite DAG \(dag_definition.json & dagEngine.js\)) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 681.0 Td (* Track 1 \(Iterative & Linear\): arrays_iteration -> prefix_sum, two_pointers \(->) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 667.5 Td (sliding_window\), binary_search, hash_lookup, stack_basics, greedy_sorting.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 652.0 Td (* Track 2 \(Recursive & DP\): recursion_basics -> backtracking, memoization_dp \(and) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 638.5 Td (memoization_dp + arrays_iteration -> tabulation_dp\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 623.0 Td (* Only an AC functional verdict matching the optimal pattern promotes a node to MASTERED) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 609.5 Td (and unlocks dependent nodes. Passing with Brute Force marks the target concept) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 596.0 Td (NEEDS_OPTIMIZATION.) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 576.5 m 549 576.5 l S
+0.31 0.27 0.90 rg 46 557.5 3.5 14 re f
+BT /F2 13 Tf 0.12 0.11 0.29 rg 56.0 560.5 Td (5. Team Role Division \(How to Present Together\)) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 540.5 Td (If you have a 3-4 member group, divide ownership cleanly like this:) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 523.5 Td (1. Member 1 - Sandboxed Execution & Systems Engineering: Owns docker/Dockerfile,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 510.0 Td (dockerRunner.js, judge0Service.js, localRunner.js, and javaHarness.js \(explains cgroups) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 496.5 Td (limits, container isolation, AC/WA/TLE/MLE/CE/RE handling\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 481.0 Td (2. Member 2 - AST Pattern Engine & Prerequisite DAG: Owns analyzer/ \(astAnalyzer.js,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 467.5 Td (dagEngine.js, reviewGenerator.js, dag_definition.json, 14 unit tests\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 452.0 Td (3. Member 3 - MERN Backend, Database & Security: Owns Express API \(server.js, api.js,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 438.5 Td (auth.js, quiz.js\), MongoDB Mongoose models \(User.js, Submission.js\), JWT middleware,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 425.0 Td (and storeService.js fallback.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 409.5 Td (4. Member 4 - Multi-Page React Frontend & UX: Owns frontend/src/ \(LandingPage, LoginPage,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 396.0 Td (WelcomePage, QuizPage, ProblemsPage, SolvePage resizable panes + Strict Guard,) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 382.5 Td (DagGraphView, ProfilePage, DetailedReviewDrawer\).) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 363 m 549 363 l S
+0.31 0.27 0.90 rg 46 344.0 3.5 14 re f
+BT /F2 13 Tf 0.12 0.11 0.29 rg 56.0 347.0 Td (6. Tough Questions Your Guide Might Ask \(With Honest Answers\)) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 327.0 Td (Q1: "Why use Tree-sitter AST instead of calling ChatGPT/Gemini API to classify the code?") Tj ET
+0.93 0.95 1.00 rg 46 242.5 503 77.5 re f
+0.31 0.27 0.90 rg 46 242.5 3 77.5 re f
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 306.0 Td (Answer: AST parsing is 100% deterministic, zero-latency, offline-safe, and) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 292.5 Td (explainable. An LLM can hallucinate or give different answers on two identical runs,) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 279.0 Td (and costs money/quota per submission. Tree-sitter parses real Java grammar in) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 265.5 Td (milliseconds and gives exact line-number evidence \(Converging loop at line 18...\) that) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 252.0 Td (we can prove mathematically.) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 226.5 Td (Q2: "What happens if a student renames variables \(left -> a, right -> b\) or adds comments?") Tj ET
+0.93 0.95 1.00 rg 46 169.0 503 50.5 re f
+0.31 0.27 0.90 rg 46 169.0 3 50.5 re f
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 205.5 Td (Answer: Our analyzer inspects AST node types and structural relationships \(like) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 192.0 Td (update_expression directions inside a while_statement condition\), never variable names) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 178.5 Td (or comments - so renaming variables does not fool the classifier.) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 153.0 Td (Q3: "How do you prevent a student's infinite loop or malicious Java code from crashing your) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 139.0 Td (server?") Tj ET
+0.93 0.95 1.00 rg 46 68.0 503 64 re f
+0.31 0.27 0.90 rg 46 68.0 3 64 re f
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 118.0 Td (Answer: Every submission runs inside an ephemeral --rm Docker container with) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 104.5 Td (--network=none \(cannot make internet calls or scan local ports\), --memory=256m,) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 91.0 Td (--cpus=1.0, --pids-limit=64 \(prevents fork bombs\), non-root sandboxuser, and a hard) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 77.5 Td (2.0s execution timeout.) Tj ET
+0.85 0.88 0.92 RG 0.5 w 46 36 m 549 36 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46 24 Td (Compyler - Project & Viva Master Guide   |   Page 4 of 5) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 3990 >>
+stream
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 792.0 Td (Q4: "Why did you include Strict Guard and the Diagnostic Quiz?") Tj ET
+0.93 0.95 1.00 rg 46 707.5 503 77.5 re f
+0.31 0.27 0.90 rg 46 707.5 3 77.5 re f
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 771.0 Td (Answer: Following your suggestion - first, the Diagnostic Quiz \(with a mandatory) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 757.5 Td (honesty acknowledgment\) establishes an accurate baseline) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 744.0 Td (\(Beginner/Intermediate/Advanced\) before practicing; second, Strict Guard blocks) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 730.5 Td (pasting in Monaco Editor and logs paste attempts and tab switches directly onto each) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 717.0 Td (submission record in MongoDB so genuine problem-solving is verifiable.) Tj ET
+BT /F1 10 Tf 0.15 0.20 0.28 rg 46.0 691.5 Td (Q5: "What is left / future scope?") Tj ET
+0.93 0.95 1.00 rg 46 607.0 503 77.5 re f
+0.31 0.27 0.90 rg 46 607.0 3 77.5 re f
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 670.5 Td (Answer: We already scaffolded Phase 3 \(Multiplayer Competitive Arena\) in) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 657.0 Td (backend/src/services/multiplayerService.js and) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 643.5 Td (frontend/src/components/MultiplayerArena.jsx for real-time 1-v-1 invite rooms via) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 630.0 Td (Socket.io ranked by AST optimality, along with expanding language support beyond Java) Tj ET
+BT /F1 9.5 Tf 0.12 0.16 0.23 rg 56.0 616.5 Td (\(C++/Python via tree-sitter-cpp and tree-sitter-python\).) Tj ET
+0.88 0.91 0.94 RG 0.7 w 46 587 m 549 587 l S
+0.31 0.27 0.90 rg 46 568.0 3.5 14 re f
+BT /F2 13 Tf 0.12 0.11 0.29 rg 56.0 571.0 Td (7. 5-Minute Live Demo Script for Your Guide Meeting) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 551.0 Td (1. Start at http://localhost:5173/ \(Landing Page\): Toggle Brute Force vs Two-Pointer on) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 537.5 Td (the interactive card to explain the core problem statement in 20 seconds.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 522.0 Td (2. Register a fresh user \(/login\) -> Welcome \(/welcome\) -> Skill Check \(/quiz\): Show the) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 508.5 Td (mandatory Honesty Disclaimer checkbox, submit the 6-question quiz, and show the) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 495.0 Td (calibrated level + recommended starting topic.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 479.5 Td (3. Open Two Sum \(/solve/arr_01\):) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 464.0 Td (* Drag the resizable panes slightly to show the IDE ergonomics.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 448.5 Td (* Submit Brute Force first -> show AC \(3/3\) in Docker \(Runner: docker\) paired with) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 435.0 Td (SUBOPTIMAL \(BRUTE_FORCE_NESTED_LOOP\)!) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 419.5 Td (* Click Detailed Review -> show What You Did, Where You Stand, and What Could Be Better.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 404.0 Td (4. Enable Strict Guard ON -> try Ctrl+V: Show the blocked-paste warning banner, then) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 390.5 Td (submit the Two-Pointer solution -> show OPTIMAL \(TWO_POINTER_CONVERGING\).) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 375.0 Td (5. Open /dag \(Mastery DAG\): Show Two-Pointer Converging turned green and Sliding Window) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 361.5 Td (Optimization unlocked with animated edges.) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 54.0 346.0 Td (6. Open /profile: Show the full submission history with Verified \(0 pastes\) vs paste) Tj ET
+BT /F1 9.8 Tf 0.15 0.20 0.28 rg 66.0 332.5 Td (blocked badges, acceptance rate, and live MongoDB persistence \(mongosh\).) Tj ET
+0.85 0.88 0.92 RG 0.5 w 46 36 m 549 36 l S
+BT /F1 8.5 Tf 0.45 0.50 0.58 rg 46 24 Td (Compyler - Project & Viva Master Guide   |   Page 5 of 5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000237 00000 n 
+0000007245 00000 n 
+0000007381 00000 n 
+0000014516 00000 n 
+0000014652 00000 n 
+0000020664 00000 n 
+0000020800 00000 n 
+0000026850 00000 n 
+0000026988 00000 n 
+0000031031 00000 n 
+0000031169 00000 n 
+trailer
+<< /Size 15 /Root 14 0 R >>
+startxref
+31219
+%%EOF

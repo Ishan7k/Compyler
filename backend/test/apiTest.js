@@ -23,8 +23,8 @@ async function runTests() {
     }
 
     const problemsRes = await axios.get(`${baseUrl}/problems`);
-    assert.strictEqual(problemsRes.data.problems.length, 12);
-    console.log('PASS: 2. GET /api/problems (12 seeded problems)');
+    assert.strictEqual(problemsRes.data.problems.length, 50);
+    console.log('PASS: 2. GET /api/problems (50 seeded problems)');
 
     // 2. JWT Auth checks (Demo + Protected /me + Register + Login)
     let unauthStatus = null;

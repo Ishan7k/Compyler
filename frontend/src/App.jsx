@@ -161,6 +161,7 @@ function AppShell() {
               <ProblemsPage
                 problems={problems}
                 dagStatus={dagStatus}
+                submissions={submissions}
                 recommendation={recommendation}
               />
             ) : (

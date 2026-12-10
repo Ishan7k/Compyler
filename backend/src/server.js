@@ -9,8 +9,20 @@ const quizRouter = require('./routes/quiz');
 const apiRouter = require('./routes/api');
 
 const app = express();
-app.use(cors());
+const allowedOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(',').map((o) => o.trim()).filter(Boolean)
+  : null;
+
+app.use(
+  cors({
+    origin: allowedOrigins && allowedOrigins.length > 0 ? allowedOrigins : '*',
+  })
+);
 app.use(express.json({ limit: '1mb' }));
+
+app.get('/', (req, res) => {
+  res.json({ ok: true, service: 'compyler-backend', health: '/api/health' });
+});
 
 app.use('/api/auth', authRouter);
 app.use('/api/quiz', quizRouter);

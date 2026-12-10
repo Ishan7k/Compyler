@@ -2,8 +2,15 @@ import axios from 'axios';
 
 const TOKEN_KEY = 'compyler_token';
 
+function resolveApiBaseUrl() {
+  const raw = import.meta.env.VITE_API_URL;
+  if (!raw) return '/api';
+  const trimmed = String(raw).trim().replace(/\/+$/, '');
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+}
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: resolveApiBaseUrl(),
   timeout: 25000,
 });
 

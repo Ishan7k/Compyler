@@ -3,24 +3,31 @@
 
 html, body, #root {
   height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #080a0f;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Fix React Flow Controls dark theme */
 .react-flow__controls {
-  border: 1px solid #334155 !important;
-  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
   overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
 }
 
 .react-flow__controls-button {
-  background-color: #0f172a !important;
-  border-bottom: 1px solid #1e293b !important;
+  background-color: #10131c !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   color: #cbd5e1 !important;
   fill: #cbd5e1 !important;
 }
 
 .react-flow__controls-button:hover {
-  background-color: #1e293b !important;
+  background-color: #1a1f2e !important;
   color: #ffffff !important;
 }
 
@@ -28,18 +35,18 @@ html, body, #root {
   fill: currentColor !important;
 }
 
-/* Custom dark scrollbar for code/results panels */
+/* Custom sleek dark scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #080a0f;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: rgba(255, 255, 255, 0.24);
 }

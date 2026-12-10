@@ -97,7 +97,20 @@ async function executeJavaSubmission({ studentCode, problem, testCases }) {
   }
 
   if (mode === 'docker') {
-    return executeWithDocker({ studentCode, problem, testCases });
+    try {
+      return await executeWithDocker({ studentCode, problem, testCases });
+    } catch (err) {
+      if (fallbackLocal) {
+        console.warn(`Docker unavailable (${err.message}); falling back to local JDK runner.`);
+        const localRes = await executeWithLocalJdk({ studentCode, problem, testCases });
+        return {
+          ...localRes,
+          runner: 'local-jdk-fallback',
+          fallbackReason: err.message,
+        };
+      }
+      throw err;
+    }
   }
 
   if (mode === 'judge0') {

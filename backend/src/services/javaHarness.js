@@ -30,14 +30,24 @@ function buildTestCaseCall(problem, tc, index) {
       return `System.out.println("${tag}" + sol.${method}(${toJavaIntArrayLiteral(tc.input.nums)}, ${tc.input.target}));`;
     case 'intArray_int_to_int':
       return `System.out.println("${tag}" + sol.${method}(${toJavaIntArrayLiteral(tc.input.nums)}, ${tc.input.target}));`;
+    case 'intArray_int_to_intArray':
+      return `System.out.println("${tag}" + Arrays.toString(sol.${method}(${toJavaIntArrayLiteral(tc.input.nums)}, ${tc.input.target})).replace(" ", ""));`;
     case 'intArray_intArray_to_int':
       return `System.out.println("${tag}" + sol.${method}(${toJavaIntArrayLiteral(tc.input.g)}, ${toJavaIntArrayLiteral(tc.input.s)}));`;
     case 'int_intArray_to_int':
       return `System.out.println("${tag}" + sol.${method}(${tc.input.target}, ${toJavaIntArrayLiteral(tc.input.nums)}));`;
     case 'int_to_int':
       return `System.out.println("${tag}" + sol.${method}(${tc.input.n}));`;
+    case 'int_int_to_int':
+      return `System.out.println("${tag}" + sol.${method}(${tc.input.a}, ${tc.input.b}));`;
     case 'string_to_boolean':
       return `System.out.println("${tag}" + sol.${method}(${toJavaStringLiteral(tc.input.s)}));`;
+    case 'string_to_int':
+      return `System.out.println("${tag}" + sol.${method}(${toJavaStringLiteral(tc.input.s)}));`;
+    case 'string_to_string':
+      return `System.out.println("${tag}" + sol.${method}(${toJavaStringLiteral(tc.input.s)}));`;
+    case 'string_string_to_boolean':
+      return `System.out.println("${tag}" + sol.${method}(${toJavaStringLiteral(tc.input.s)}, ${toJavaStringLiteral(tc.input.t)}));`;
     default:
       throw new Error(`Unsupported harnessType: ${problem.harnessType}`);
   }

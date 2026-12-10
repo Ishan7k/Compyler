@@ -35,9 +35,11 @@ export default function LandingPage({ currentUser, onAuthSuccess }) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-slate-950 text-slate-100">
+    <div className="flex-1 overflow-y-auto bg-[#080a0f] text-slate-100 relative">
+      {/* Subtle Ambient Radial Glow */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.16),transparent_65%)]" />
       {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-6 pt-12 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative max-w-6xl mx-auto px-6 pt-12 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-xs text-indigo-300 font-medium">
             <Compass className="w-3.5 h-3.5 text-cyan-400" />
@@ -56,7 +58,7 @@ export default function LandingPage({ currentUser, onAuthSuccess }) {
             and an <span className="font-mono text-emerald-300">O(n)</span> Two-Pointer solution identically.{' '}
             <strong className="text-white">Compyler</strong> pairs ephemeral Docker sandboxing with deterministic
             Java AST analysis to diagnose <em>how</em> you solved a problem and guide your next step on a
-            prerequisite Mastery DAG.
+            prerequisite Pathway Tree.
           </p>
 
           <div className="flex items-center gap-3 flex-wrap pt-1">
@@ -203,7 +205,7 @@ export default function LandingPage({ currentUser, onAuthSuccess }) {
 
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-2">
               <GitBranch className="w-5 h-5 text-emerald-400" />
-              <h3 className="text-sm font-bold text-white">12-Node Mastery DAG</h3>
+              <h3 className="text-sm font-bold text-white">12-Node Pathway Tree</h3>
               <p className="text-slate-400 leading-relaxed">
                 Prerequisite-aware roadmap from Array Iteration and Prefix Sum to Backtracking, Memoization, and Bottom-Up DP.
               </p>

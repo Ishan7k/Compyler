@@ -1,6 +1,20 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, BookOpen, History, CheckCircle2, AlertTriangle, Circle } from 'lucide-react';
+import {
+  ArrowLeft,
+  BookOpen,
+  History,
+  CheckCircle2,
+  AlertTriangle,
+  Circle,
+  Code2,
+  Clock,
+  Cpu,
+  Copy,
+  Check,
+  Upload,
+} from 'lucide-react';
+import { formatPatternLabel } from '../utils/formatters';
 
 const DIFFICULTY_STYLES = {
   Easy: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
@@ -30,8 +44,15 @@ function StatusBadge({ status }) {
   );
 }
 
-export default function ProblemDescriptionPane({ problem, dagStatus, submissions }) {
+export default function ProblemDescriptionPane({
+  problem,
+  dagStatus,
+  submissions,
+  onLoadSubmissionCode,
+}) {
   const [subTab, setSubTab] = useState('description');
+  const [expandedSubId, setExpandedSubId] = useState(null);
+  const [copiedId, setCopiedId] = useState(null);
 
   const nodeStatus =
     dagStatus.find((n) => n.id === problem?.dagNodeId)?.status || 'UNLOCKED';
@@ -39,10 +60,20 @@ export default function ProblemDescriptionPane({ problem, dagStatus, submissions
     (s) => s.problemId === problem?.problemId
   );
 
+  const handleCopyCode = async (sub) => {
+    try {
+      await navigator.clipboard.writeText(sub.code || '');
+      setCopiedId(sub.submissionId);
+      setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
+
   return (
-    <aside className="flex flex-col h-full bg-slate-900 overflow-hidden">
+    <aside className="flex flex-col h-full bg-[#10131c] overflow-hidden">
       {/* Top Bar */}
-      <div className="h-11 px-3 border-b border-slate-800 flex items-center justify-between gap-2 bg-slate-900/90 shrink-0">
+      <div className="h-11 px-3 border-b border-white/[0.07] flex items-center justify-between gap-2 bg-[#0e1118] shrink-0">
         <Link
           to="/problems"
           className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition"
@@ -51,12 +82,12 @@ export default function ProblemDescriptionPane({ problem, dagStatus, submissions
           All Problems
         </Link>
 
-        <div className="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+        <div className="flex items-center gap-1 bg-[#080a0f] p-0.5 rounded-lg border border-white/[0.07]">
           <button
             onClick={() => setSubTab('description')}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
               subTab === 'description'
-                ? 'bg-slate-800 text-white'
+                ? 'bg-white/[0.1] text-white'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -67,7 +98,7 @@ export default function ProblemDescriptionPane({ problem, dagStatus, submissions
             onClick={() => setSubTab('submissions')}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
               subTab === 'submissions'
-                ? 'bg-slate-800 text-white'
+                ? 'bg-white/[0.1] text-white'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -109,7 +140,7 @@ export default function ProblemDescriptionPane({ problem, dagStatus, submissions
                 <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
                   Constraints
                 </h3>
-                <ul className="space-y-1 text-xs font-mono text-slate-300 bg-slate-950 p-3 rounded-lg border border-slate-800">
+                <ul className="space-y-1 text-xs font-mono text-slate-300 bg-[#080a0f] p-3 rounded-lg border border-white/[0.06]">
                   {problem.constraints.map((c, i) => (
                     <li key={i}>• {c}</li>
                   ))}
@@ -125,7 +156,7 @@ export default function ProblemDescriptionPane({ problem, dagStatus, submissions
                 {problem.testCases.map((tc, idx) => (
                   <div
                     key={idx}
-                    className="bg-slate-950 border border-slate-800 rounded-lg p-2.5 font-mono text-xs space-y-1"
+                    className="bg-[#080a0f] border border-white/[0.06] rounded-lg p-2.5 font-mono text-xs space-y-1"
                   >
                     <div className="text-slate-400">
                       Case {idx + 1}:{' '}
@@ -145,14 +176,14 @@ export default function ProblemDescriptionPane({ problem, dagStatus, submissions
                 <div className="font-semibold text-indigo-300">Target AST Patterns</div>
                 <div className="text-slate-300">
                   Optimal:{' '}
-                  <span className="font-mono text-emerald-300">
-                    {problem.canonicalPatterns.optimal}
+                  <span className="text-emerald-300">
+                    {formatPatternLabel(problem.canonicalPatterns.optimal)}
                   </span>
                 </div>
                 <div className="text-slate-400">
                   Suboptimal:{' '}
-                  <span className="font-mono text-amber-300">
-                    {problem.canonicalPatterns.suboptimal}
+                  <span className="text-amber-300">
+                    {formatPatternLabel(problem.canonicalPatterns.suboptimal)}
                   </span>
                 </div>
               </div>
@@ -163,47 +194,136 @@ export default function ProblemDescriptionPane({ problem, dagStatus, submissions
             No submissions yet for this problem. Write Java code and click Submit!
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {problemSubs.map((sub) => (
-              <div
-                key={sub.submissionId}
-                className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs space-y-1.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className={`font-bold px-2 py-0.5 rounded ${
-                        sub.verdict === 'AC'
-                          ? 'bg-emerald-500/20 text-emerald-300'
-                          : 'bg-rose-500/20 text-rose-300'
-                      }`}
-                    >
-                      {sub.verdict} ({sub.passedCount}/{sub.totalCount})
-                    </span>
-                    {sub.integrity?.strictMode && (
+          <div className="space-y-3">
+            {problemSubs.map((sub, index) => {
+              const isExpanded =
+                expandedSubId === sub.submissionId ||
+                (expandedSubId === null && index === 0);
+
+              return (
+                <div
+                  key={sub.submissionId}
+                  className="bg-[#0b0d14] border border-white/[0.08] rounded-xl p-3.5 text-xs space-y-2.5"
+                >
+                  {/* Top Summary Row */}
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <span
-                        className={`px-1.5 py-0.5 rounded border text-[10px] ${
-                          (sub.integrity.pasteAttempts || 0) === 0
-                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                            : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                        className={`font-bold px-2 py-0.5 rounded-md ${
+                          sub.verdict === 'AC'
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                         }`}
                       >
-                        {(sub.integrity.pasteAttempts || 0) === 0
-                          ? 'Verified (0 pastes)'
-                          : `${sub.integrity.pasteAttempts} paste blocked`}
+                        {sub.verdict} ({sub.passedCount}/{sub.totalCount})
                       </span>
-                    )}
+                      <span
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                          sub.masteryOutcome === 'OPTIMAL'
+                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                            : sub.masteryOutcome === 'SUBOPTIMAL'
+                              ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                              : 'bg-white/[0.05] text-slate-300 border-white/[0.08]'
+                        }`}
+                      >
+                        {sub.masteryOutcome}
+                      </span>
+                      {sub.integrity?.strictMode && (
+                        <span
+                          className={`px-2 py-0.5 rounded-md border text-[10px] ${
+                            (sub.integrity.pasteAttempts || 0) === 0
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                              : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                          }`}
+                        >
+                          {(sub.integrity.pasteAttempts || 0) === 0
+                            ? 'Verified (0 pastes)'
+                            : `${sub.integrity.pasteAttempts} paste blocked`}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[11px] text-slate-500">
+                      {new Date(sub.submittedAt).toLocaleString()}
+                    </span>
                   </div>
-                  <span className="text-slate-500">
-                    {new Date(sub.submittedAt).toLocaleTimeString()}
-                  </span>
+
+                  {/* Metadata Badges: Pattern, Runtime, Sandbox */}
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="text-slate-200 font-medium">
+                      {formatPatternLabel(sub.detectedPattern, sub.displayName)}{' '}
+                      <span className="font-mono text-cyan-300">
+                        ({sub.estimatedComplexity})
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                      {sub.timeSec != null && (
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="w-3 h-3" /> {sub.timeSec}s
+                        </span>
+                      )}
+                      {sub.runner && (
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] font-mono">
+                          <Cpu className="w-3 h-3 text-cyan-400" /> {sub.runner}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-slate-400 leading-relaxed">{sub.feedback}</p>
+
+                  {/* Code Toggle & Actions */}
+                  {sub.code && (
+                    <div className="pt-1 border-t border-white/[0.06] space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedSubId(isExpanded ? '__none__' : sub.submissionId)
+                          }
+                          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-indigo-300 hover:text-indigo-200 cursor-pointer"
+                        >
+                          <Code2 className="w-3.5 h-3.5" />
+                          {isExpanded ? 'Hide Submitted Code' : 'View Submitted Code'}
+                        </button>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleCopyCode(sub)}
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[10px] text-slate-300 cursor-pointer"
+                          >
+                            {copiedId === sub.submissionId ? (
+                              <>
+                                <Check className="w-3 h-3 text-emerald-400" /> Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" /> Copy
+                              </>
+                            )}
+                          </button>
+                          {onLoadSubmissionCode && (
+                            <button
+                              type="button"
+                              onClick={() => onLoadSubmissionCode(sub.code)}
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/35 text-[10px] font-medium text-indigo-200 cursor-pointer"
+                            >
+                              <Upload className="w-3 h-3" /> Load in Editor
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {isExpanded && (
+                        <pre className="bg-[#07090e] border border-white/[0.06] rounded-lg p-3 font-mono text-[11px] text-slate-200 overflow-x-auto max-h-64 leading-relaxed">
+                          {sub.code}
+                        </pre>
+                      )}
+                    </div>
+                  )}
                 </div>
-                <div className="text-slate-300 font-mono">
-                  {sub.detectedPattern} • {sub.estimatedComplexity}
-                </div>
-                <div className="text-slate-400">{sub.feedback}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

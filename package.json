@@ -1,0 +1,11 @@
+{
+  "name": "hk-compyler-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compyler: Dual-Pipeline Containerized Java Sandbox and AST-Guided Mastery Platform",
+  "scripts": {
+    "build": "npm --prefix analyzer install --omit=dev && npm --prefix backend install --omit=dev",
+    "start": "npm --prefix backend start",
+    "test": "npm --prefix analyzer test && npm --prefix backend test"
+  }
+}

@@ -8,11 +8,12 @@ import {
   MarkerType,
 } from '@xyflow/react';
 import { CheckCircle2, AlertTriangle, Lock, Unlock, Sparkles, ArrowRight } from 'lucide-react';
+import { formatPatternLabel } from '../utils/formatters';
 
 const STATUS_CONFIG = {
   MASTERED: {
     border: 'border-emerald-500/70',
-    bg: 'bg-emerald-950/50',
+    bg: 'bg-emerald-950/45',
     badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
     label: 'Mastered',
     Icon: CheckCircle2,
@@ -28,16 +29,16 @@ const STATUS_CONFIG = {
   },
   UNLOCKED: {
     border: 'border-cyan-500/60',
-    bg: 'bg-slate-900',
+    bg: 'bg-[#10131c]',
     badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
     label: 'Unlocked',
     Icon: Unlock,
     iconColor: 'text-cyan-400',
   },
   LOCKED: {
-    border: 'border-slate-700',
-    bg: 'bg-slate-900/60 opacity-80',
-    badge: 'bg-slate-800 text-slate-400 border-slate-700',
+    border: 'border-white/[0.1]',
+    bg: 'bg-[#0b0d14]/90 opacity-85',
+    badge: 'bg-white/[0.06] text-slate-400 border-white/[0.08]',
     label: 'Locked',
     Icon: Lock,
     iconColor: 'text-slate-500',
@@ -51,9 +52,9 @@ function DagNodeCard({ data }) {
   return (
     <div
       onClick={() => data.onSelectNode(data.id)}
-      className={`w-64 rounded-xl border-2 p-3.5 shadow-xl cursor-pointer transition hover:scale-[1.02] ${cfg.border} ${cfg.bg}`}
+      className={`w-56 rounded-2xl border-2 p-3.5 shadow-xl cursor-pointer transition hover:scale-[1.03] ${cfg.border} ${cfg.bg}`}
     >
-      <Handle type="target" position={Position.Left} className="!bg-indigo-400 !w-2.5 !h-2.5" />
+      <Handle type="target" position={Position.Top} className="!bg-indigo-400 !w-2.5 !h-2.5" />
 
       <div className="flex items-center justify-between gap-2 mb-2">
         <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${cfg.badge}`}>
@@ -63,46 +64,55 @@ function DagNodeCard({ data }) {
       </div>
 
       <h4 className="text-sm font-bold text-white leading-snug">{data.name}</h4>
-      <div className="text-[11px] font-mono text-slate-400 mt-0.5">{data.id}</div>
 
-      {data.record?.bestPattern && (
-        <div className="mt-2 pt-2 border-t border-slate-800 text-[11px] text-slate-300 font-mono truncate">
-          Best: {data.record.bestPattern}
+      {data.record?.bestPattern ? (
+        <div className="mt-2 pt-2 border-t border-white/[0.08] text-[11px] text-emerald-300/90 truncate">
+          Solved: {formatPatternLabel(data.record.bestPattern)}
         </div>
-      )}
-
-      {data.unmetPrerequisites?.length > 0 && data.status === 'LOCKED' && (
-        <div className="mt-2 text-[10px] text-slate-400">
+      ) : data.unmetPrerequisites?.length > 0 && data.status === 'LOCKED' ? (
+        <div className="mt-2 pt-2 border-t border-white/[0.06] text-[10px] text-slate-400 truncate">
           Requires: {data.unmetPrerequisites.join(', ')}
         </div>
+      ) : (
+        <div className="mt-2 pt-2 border-t border-white/[0.06] text-[11px] text-slate-400">
+          Ready to practice
+        </div>
       )}
 
-      <div className="mt-2.5 flex items-center justify-end text-[11px] font-medium text-indigo-300">
+      <div className="mt-2 flex items-center justify-end text-[11px] font-medium text-indigo-300">
         <span>Practice in Lab</span>
         <ArrowRight className="w-3 h-3 ml-1" />
       </div>
 
-      <Handle type="source" position={Position.Right} className="!bg-indigo-400 !w-2.5 !h-2.5" />
+      <Handle type="source" position={Position.Bottom} className="!bg-indigo-400 !w-2.5 !h-2.5" />
     </div>
   );
 }
 
 const NODE_TYPES = { dagNode: DagNodeCard };
 
-// Clean non-overlapping positions for all 12 DSA concepts
+/**
+ * Wide landscape Top-Down layout proportioned for 16:9 screens so all 12 concepts
+ * fill the page legibly with generous spacing and zero overlapping.
+ */
 const NODE_POSITIONS = {
-  arrays_iteration: { x: 40, y: 290 },
-  prefix_sum: { x: 380, y: 20 },
-  two_pointers: { x: 380, y: 155 },
-  sliding_window: { x: 720, y: 155 },
-  binary_search: { x: 380, y: 290 },
-  hash_lookup: { x: 380, y: 425 },
-  stack_basics: { x: 380, y: 560 },
-  greedy_sorting: { x: 380, y: 695 },
-  recursion_basics: { x: 40, y: 860 },
-  backtracking: { x: 380, y: 825 },
-  memoization_dp: { x: 380, y: 960 },
-  tabulation_dp: { x: 720, y: 960 },
+  // Tier 1: Roots
+  arrays_iteration: { x: 405, y: 10 },
+  recursion_basics: { x: 1085, y: 10 },
+
+  // Tier 2: Direct prerequisites from Roots
+  prefix_sum: { x: 15, y: 195 },
+  binary_search: { x: 265, y: 195 },
+  hash_lookup: { x: 515, y: 195 },
+  two_pointers: { x: 765, y: 195 },
+  backtracking: { x: 1015, y: 195 },
+  memoization_dp: { x: 1265, y: 195 },
+
+  // Tier 3: Deeper & remaining Array/DP concepts
+  stack_basics: { x: 140, y: 385 },
+  greedy_sorting: { x: 390, y: 385 },
+  sliding_window: { x: 765, y: 385 },
+  tabulation_dp: { x: 1265, y: 385 },
 };
 
 export default function DagGraphView({ dagStatus, recommendation, onSelectNode }) {
@@ -111,7 +121,7 @@ export default function DagGraphView({ dagStatus, recommendation, onSelectNode }
       dagStatus.map((item, idx) => ({
         id: item.id,
         type: 'dagNode',
-        position: NODE_POSITIONS[item.id] || { x: 80 + idx * 320, y: 180 },
+        position: NODE_POSITIONS[item.id] || { x: 40 + idx * 250, y: 180 },
         data: {
           ...item,
           onSelectNode,
@@ -147,9 +157,9 @@ export default function DagGraphView({ dagStatus, recommendation, onSelectNode }
   }, [dagStatus]);
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-slate-950 overflow-hidden">
+    <div className="flex-1 flex flex-col h-full bg-[#080a0f] overflow-hidden">
       {/* Recommendation & Legend Banner */}
-      <div className="px-4 py-3 border-b border-slate-800 bg-slate-900/70 flex items-center justify-between gap-4 flex-wrap shrink-0">
+      <div className="px-5 py-3 border-b border-white/[0.07] bg-[#10131c]/90 flex items-center justify-between gap-4 flex-wrap shrink-0">
         <div className="flex items-center gap-2.5 text-xs">
           <Sparkles className="w-4 h-4 text-indigo-400 shrink-0" />
           <span className="text-slate-300">
@@ -159,7 +169,7 @@ export default function DagGraphView({ dagStatus, recommendation, onSelectNode }
           {recommendation?.priorityTopic && (
             <button
               onClick={() => onSelectNode(recommendation.priorityTopic.id)}
-              className="ml-2 px-2.5 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition cursor-pointer flex items-center gap-1"
+              className="ml-2 px-3 py-1 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white font-semibold shadow-sm transition cursor-pointer flex items-center gap-1"
             >
               Go to {recommendation.priorityTopic.name}
               <ArrowRight className="w-3 h-3" />
@@ -168,16 +178,16 @@ export default function DagGraphView({ dagStatus, recommendation, onSelectNode }
         </div>
 
         <div className="flex items-center gap-3 text-[11px] text-slate-400">
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" /> Mastered
           </span>
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Needs Optimization
           </span>
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" /> Unlocked
           </span>
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-slate-600" /> Locked
           </span>
         </div>
@@ -190,11 +200,13 @@ export default function DagGraphView({ dagStatus, recommendation, onSelectNode }
           edges={edges}
           nodeTypes={NODE_TYPES}
           fitView
-          fitViewOptions={{ padding: 0.25 }}
+          fitViewOptions={{ padding: 0.08 }}
+          minZoom={0.4}
+          maxZoom={1.5}
           proOptions={{ hideAttribution: true }}
         >
-          <Background color="#1e293b" gap={20} />
-          <Controls className="!bg-slate-900 !border-slate-700 !fill-slate-300" />
+          <Background color="rgba(255,255,255,0.06)" gap={24} />
+          <Controls />
         </ReactFlow>
       </div>
     </div>

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: compyler-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile.backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "5000"
+      - key: EXECUTION_MODE
+        value: judge0
+      - key: JUDGE0_FALLBACK_LOCAL
+        value: "true"
+      - key: JUDGE0_BASE_URL
+        value: https://ce.judge0.com
+      - key: JUDGE0_JAVA_LANGUAGE_ID
+        value: "62"
+      - key: JUDGE0_TIMEOUT_MS
+        value: "15000"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false

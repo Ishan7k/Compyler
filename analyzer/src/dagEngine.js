@@ -1,6 +1,30 @@
 const fs = require('fs');
 const path = require('path');
 
+const PATTERN_READABLE = {
+  BASIC_ARRAY_ITERATION: 'Basic Array Iteration',
+  BRUTE_FORCE_NESTED_LOOP: 'Brute Force Nested Loop',
+  PREFIX_SUM: 'Prefix Sum',
+  TWO_POINTER_CONVERGING: 'Two-Pointer Converging',
+  SLIDING_WINDOW: 'Sliding Window',
+  BINARY_SEARCH: 'Binary Search',
+  HASH_LOOKUP_SINGLE_PASS: 'Single-Pass Hash Lookup',
+  STACK_LINEAR: 'Stack Linear Traversal',
+  GREEDY_SORTING: 'Sorting & Greedy',
+  RECURSION_DIRECT: 'Direct Recursion',
+  BACKTRACKING: 'Backtracking',
+  MEMOIZATION_DP: 'Memoization (Top-Down DP)',
+  TABULATION_DP: 'Tabulation (Bottom-Up DP)',
+};
+
+function formatCanonicalReadable(label) {
+  if (!label) return 'Optimal Pattern';
+  const parts = String(label).trim().match(/^([A-Z0-9_]+)(?:\s+(\(.*\)))?$/);
+  if (!parts) return label;
+  const name = PATTERN_READABLE[parts[1]] || parts[1];
+  return parts[2] ? `${name} ${parts[2]}` : name;
+}
+
 const DEFAULT_DAG_PATH = path.resolve(__dirname, '..', 'dag_definition.json');
 
 /**
@@ -118,7 +142,7 @@ function evaluateSubmission({ analysis, problem, verdict = 'AC', userMastery = {
     }
   } else if (analysis.patternId === suboptimalKey) {
     masteryOutcome = 'SUBOPTIMAL';
-    feedback = `Accepted functionally, but detected ${analysis.displayName} (${analysis.estimatedComplexity}). Try refactoring toward ${problem.canonicalPatterns.optimal} to master the optimal concept.`;
+    feedback = `Accepted functionally, but detected ${analysis.displayName} (${analysis.estimatedComplexity}). Try refactoring toward ${formatCanonicalReadable(problem.canonicalPatterns?.optimal)} to master the optimal concept.`;
     // Mark the target optimal concept (if inferred from optimal pattern) or current node as needing optimization
     const inferredTargetNode = inferDagNodeFromPattern(optimalKey) || targetDagNodeId;
     if (inferredTargetNode && updatedMastery[inferredTargetNode]?.status !== 'MASTERED') {
@@ -130,7 +154,7 @@ function evaluateSubmission({ analysis, problem, verdict = 'AC', userMastery = {
     }
   } else {
     masteryOutcome = 'ACCEPTED_ALTERNATIVE';
-    feedback = `Accepted with ${analysis.displayName} (${analysis.estimatedComplexity}). Expected optimal pattern: ${problem.canonicalPatterns?.optimal || 'N/A'}.`;
+    feedback = `Accepted with ${analysis.displayName} (${analysis.estimatedComplexity}). Target optimal pattern: ${formatCanonicalReadable(problem.canonicalPatterns?.optimal)}.`;
     if (targetDagNodeId && !updatedMastery[targetDagNodeId]) {
       updatedMastery[targetDagNodeId] = {
         status: 'MASTERED',

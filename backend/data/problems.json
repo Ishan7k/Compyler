@@ -18,9 +18,203 @@
     "methodName": "findMax",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int findMax(int[] nums) {\n        // Write your O(n) single-pass traversal here\n        return 0;\n    }\n}",
     "testCases": [
-      { "input": { "nums": [3, 9, 2, 14, 5] }, "expectedOutput": "14" },
-      { "input": { "nums": [-5, -1, -9] }, "expectedOutput": "-1" },
-      { "input": { "nums": [42] }, "expectedOutput": "42" }
+      {
+        "input": {
+          "nums": [
+            3,
+            9,
+            2,
+            14,
+            5
+          ]
+        },
+        "expectedOutput": "14"
+      },
+      {
+        "input": {
+          "nums": [
+            -5,
+            -1,
+            -9
+          ]
+        },
+        "expectedOutput": "-1"
+      },
+      {
+        "input": {
+          "nums": [
+            42
+          ]
+        },
+        "expectedOutput": "42"
+      }
+    ]
+  },
+  {
+    "problemId": "arr_02",
+    "dagNodeId": "arrays_iteration",
+    "title": "Second Largest Distinct Element",
+    "topic": "Arrays & Iteration",
+    "difficulty": "Easy",
+    "description": "Given an integer array nums, return the second largest distinct element in the array. If no second largest distinct element exists, return -1.",
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^6"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "GREEDY_SORTING (O(n log n))",
+      "optimal": "BASIC_ARRAY_ITERATION (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "secondLargest",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int secondLargest(int[] nums) {\n        // Track largest and secondLargest in a single O(n) pass\n        return -1;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            12,
+            35,
+            1,
+            10,
+            34,
+            1
+          ]
+        },
+        "expectedOutput": "34"
+      },
+      {
+        "input": {
+          "nums": [
+            10,
+            10,
+            10
+          ]
+        },
+        "expectedOutput": "-1"
+      },
+      {
+        "input": {
+          "nums": [
+            5,
+            8
+          ]
+        },
+        "expectedOutput": "5"
+      }
+    ]
+  },
+  {
+    "problemId": "arr_03",
+    "dagNodeId": "arrays_iteration",
+    "title": "Best Time to Buy and Sell Stock",
+    "topic": "Arrays & Iteration",
+    "difficulty": "Easy",
+    "description": "Given prices[i] as the price of a stock on day i, return the maximum profit you can achieve from one buy and one later sell. Return 0 if no profit is possible.",
+    "constraints": [
+      "1 <= prices.length <= 10^5",
+      "0 <= prices[i] <= 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "BASIC_ARRAY_ITERATION (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "maxProfit",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int maxProfit(int[] prices) {\n        // Track minPrice so far and maxProfit in one loop\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            7,
+            1,
+            5,
+            3,
+            6,
+            4
+          ]
+        },
+        "expectedOutput": "5"
+      },
+      {
+        "input": {
+          "nums": [
+            7,
+            6,
+            4,
+            3,
+            1
+          ]
+        },
+        "expectedOutput": "0"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            4,
+            1,
+            7
+          ]
+        },
+        "expectedOutput": "6"
+      }
+    ]
+  },
+  {
+    "problemId": "arr_04",
+    "dagNodeId": "arrays_iteration",
+    "title": "Maximum Subarray Sum (Kadane)",
+    "topic": "Arrays & Iteration",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums, find the contiguous subarray (containing at least one number) which has the largest sum and return its sum.",
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-10^4 <= nums[i] <= 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "BASIC_ARRAY_ITERATION (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "maxSubArray",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int maxSubArray(int[] nums) {\n        // Use Kadane's running currentSum and bestSum in O(n)\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ]
+        },
+        "expectedOutput": "6"
+      },
+      {
+        "input": {
+          "nums": [
+            1
+          ]
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "nums": [
+            5,
+            4,
+            -1,
+            7,
+            8
+          ]
+        },
+        "expectedOutput": "23"
+      }
     ]
   },
   {
@@ -42,9 +236,207 @@
     "methodName": "runningSum",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int[] runningSum(int[] nums) {\n        // Build prefix[i] = prefix[i - 1] + nums[i]\n        return new int[0];\n    }\n}",
     "testCases": [
-      { "input": { "nums": [1, 2, 3, 4] }, "expectedOutput": "[1,3,6,10]" },
-      { "input": { "nums": [1, 1, 1, 1, 1] }, "expectedOutput": "[1,2,3,4,5]" },
-      { "input": { "nums": [3, 1, 2, 10, 1] }, "expectedOutput": "[3,4,6,16,17]" }
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "expectedOutput": "[1,3,6,10]"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "expectedOutput": "[1,2,3,4,5]"
+      },
+      {
+        "input": {
+          "nums": [
+            3,
+            1,
+            2,
+            10,
+            1
+          ]
+        },
+        "expectedOutput": "[3,4,6,16,17]"
+      }
+    ]
+  },
+  {
+    "problemId": "ps_02",
+    "dagNodeId": "prefix_sum",
+    "title": "Find Pivot Index",
+    "topic": "Prefix Sum",
+    "difficulty": "Easy",
+    "description": "Return the leftmost index where the sum of all numbers strictly to the left equals the sum of all numbers strictly to the right. Return -1 if no such index exists.",
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "-1000 <= nums[i] <= 1000"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "PREFIX_SUM (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "pivotIndex",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int pivotIndex(int[] nums) {\n        // Compare leftPrefixSum against totalSum - leftPrefixSum - nums[i]\n        return -1;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            7,
+            3,
+            6,
+            5,
+            6
+          ]
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3
+          ]
+        },
+        "expectedOutput": "-1"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            1,
+            -1
+          ]
+        },
+        "expectedOutput": "0"
+      }
+    ]
+  },
+  {
+    "problemId": "ps_03",
+    "dagNodeId": "prefix_sum",
+    "title": "Find the Highest Altitude",
+    "topic": "Prefix Sum",
+    "difficulty": "Easy",
+    "description": "Starting at altitude 0, gain[i] is the net gain in altitude between point i and i + 1. Return the highest altitude reached.",
+    "constraints": [
+      "1 <= gain.length <= 100",
+      "-100 <= gain[i] <= 100"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "PREFIX_SUM (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "largestAltitude",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int largestAltitude(int[] gain) {\n        // Accumulate running altitude prefix sum\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            -5,
+            1,
+            5,
+            0,
+            -7
+          ]
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "nums": [
+            -4,
+            -3,
+            -2,
+            -1,
+            4,
+            3,
+            2
+          ]
+        },
+        "expectedOutput": "0"
+      },
+      {
+        "input": {
+          "nums": [
+            5,
+            2,
+            -1,
+            3
+          ]
+        },
+        "expectedOutput": "9"
+      }
+    ]
+  },
+  {
+    "problemId": "ps_04",
+    "dagNodeId": "prefix_sum",
+    "title": "Product of Array Except Self",
+    "topic": "Prefix Sum",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i], without using division.",
+    "constraints": [
+      "2 <= nums.length <= 10^5",
+      "-30 <= nums[i] <= 30"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "PREFIX_SUM (O(n))"
+    },
+    "harnessType": "intArray_to_intArray",
+    "methodName": "productExceptSelf",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int[] productExceptSelf(int[] nums) {\n        // Use prefix product pass and suffix product pass\n        return new int[nums.length];\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "expectedOutput": "[24,12,8,6]"
+      },
+      {
+        "input": {
+          "nums": [
+            -1,
+            1,
+            0,
+            -3,
+            3
+          ]
+        },
+        "expectedOutput": "[0,0,9,0,0]"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            3,
+            5
+          ]
+        },
+        "expectedOutput": "[15,10,6]"
+      }
     ]
   },
   {
@@ -66,9 +458,254 @@
     "methodName": "hasPair",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public boolean hasPair(int[] nums, int target) {\n        // Try brute force first, or optimize with Arrays.sort + Two Pointers\n        return false;\n    }\n}",
     "testCases": [
-      { "input": { "nums": [2, 7, 11, 15], "target": 9 }, "expectedOutput": "true" },
-      { "input": { "nums": [3, 2, 4], "target": 6 }, "expectedOutput": "true" },
-      { "input": { "nums": [1, 5, 8], "target": 15 }, "expectedOutput": "false" }
+      {
+        "input": {
+          "nums": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "target": 9
+        },
+        "expectedOutput": "true"
+      },
+      {
+        "input": {
+          "nums": [
+            3,
+            2,
+            4
+          ],
+          "target": 6
+        },
+        "expectedOutput": "true"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            5,
+            8
+          ],
+          "target": 15
+        },
+        "expectedOutput": "false"
+      }
+    ]
+  },
+  {
+    "problemId": "tp_02",
+    "dagNodeId": "two_pointers",
+    "title": "Valid Palindrome (Alphanumeric)",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "description": "Given a string s, return true if it is a palindrome after converting all uppercase letters into lowercase and removing all non-alphanumeric characters.",
+    "constraints": [
+      "1 <= s.length <= 2 * 10^5"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "TWO_POINTER_CONVERGING (O(n))"
+    },
+    "harnessType": "string_to_boolean",
+    "methodName": "isPalindrome",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public boolean isPalindrome(String s) {\n        // Converge left and right pointers skipping non-alphanumeric chars\n        return false;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "s": "A man, a plan, a canal: Panama"
+        },
+        "expectedOutput": "true"
+      },
+      {
+        "input": {
+          "s": "race a car"
+        },
+        "expectedOutput": "false"
+      },
+      {
+        "input": {
+          "s": " "
+        },
+        "expectedOutput": "true"
+      }
+    ]
+  },
+  {
+    "problemId": "tp_03",
+    "dagNodeId": "two_pointers",
+    "title": "Container With Most Water",
+    "topic": "Two Pointers",
+    "difficulty": "Medium",
+    "description": "Given an integer array height of length n, find two lines that together with the x-axis form a container that holds the most water, and return the maximum amount.",
+    "constraints": [
+      "2 <= height.length <= 10^5",
+      "0 <= height[i] <= 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "TWO_POINTER_CONVERGING (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "maxArea",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int maxArea(int[] height) {\n        // Start left=0, right=n-1 and move the shorter wall inward\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            8,
+            6,
+            2,
+            5,
+            4,
+            8,
+            3,
+            7
+          ]
+        },
+        "expectedOutput": "49"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            1
+          ]
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "nums": [
+            4,
+            3,
+            2,
+            1,
+            4
+          ]
+        },
+        "expectedOutput": "16"
+      }
+    ]
+  },
+  {
+    "problemId": "tp_04",
+    "dagNodeId": "two_pointers",
+    "title": "Squares of a Sorted Array",
+    "topic": "Two Pointers",
+    "difficulty": "Easy",
+    "description": "Given an integer array nums sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order in O(n) time.",
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "-10^4 <= nums[i] <= 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "GREEDY_SORTING (O(n log n))",
+      "optimal": "TWO_POINTER_CONVERGING (O(n))"
+    },
+    "harnessType": "intArray_to_intArray",
+    "methodName": "sortedSquares",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int[] sortedSquares(int[] nums) {\n        // Converge left=0 and right=n-1, filling result from back\n        return new int[nums.length];\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            -4,
+            -1,
+            0,
+            3,
+            10
+          ]
+        },
+        "expectedOutput": "[0,1,9,16,100]"
+      },
+      {
+        "input": {
+          "nums": [
+            -7,
+            -3,
+            2,
+            3,
+            11
+          ]
+        },
+        "expectedOutput": "[4,9,9,49,121]"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3
+          ]
+        },
+        "expectedOutput": "[1,4,9]"
+      }
+    ]
+  },
+  {
+    "problemId": "tp_05",
+    "dagNodeId": "two_pointers",
+    "title": "Trapping Rain Water",
+    "topic": "Two Pointers",
+    "difficulty": "Hard",
+    "description": "Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.",
+    "constraints": [
+      "1 <= height.length <= 2 * 10^4",
+      "0 <= height[i] <= 10^5"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "TWO_POINTER_CONVERGING (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "trap",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int trap(int[] height) {\n        // Converge left and right while tracking leftMax and rightMax\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            3,
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        "expectedOutput": "6"
+      },
+      {
+        "input": {
+          "nums": [
+            4,
+            2,
+            0,
+            3,
+            2,
+            5
+          ]
+        },
+        "expectedOutput": "9"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            0,
+            2
+          ]
+        },
+        "expectedOutput": "2"
+      }
     ]
   },
   {
@@ -91,9 +728,215 @@
     "methodName": "minSubArrayLen",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int minSubArrayLen(int target, int[] nums) {\n        // Expand right pointer and shrink left pointer in a while loop\n        return 0;\n    }\n}",
     "testCases": [
-      { "input": { "target": 7, "nums": [2, 3, 1, 2, 4, 3] }, "expectedOutput": "2" },
-      { "input": { "target": 4, "nums": [1, 4, 4] }, "expectedOutput": "1" },
-      { "input": { "target": 11, "nums": [1, 1, 1, 1, 1] }, "expectedOutput": "0" }
+      {
+        "input": {
+          "target": 7,
+          "nums": [
+            2,
+            3,
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "target": 4,
+          "nums": [
+            1,
+            4,
+            4
+          ]
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "target": 11,
+          "nums": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "expectedOutput": "0"
+      }
+    ]
+  },
+  {
+    "problemId": "sw_02",
+    "dagNodeId": "sliding_window",
+    "title": "Longest Substring Without Repeating Characters",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Given a string s, find the length of the longest substring without repeating characters.",
+    "constraints": [
+      "0 <= s.length <= 5 * 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "SLIDING_WINDOW (O(n))"
+    },
+    "harnessType": "string_to_int",
+    "methodName": "lengthOfLongestSubstring",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int lengthOfLongestSubstring(String s) {\n        // Expand right pointer and shrink left while duplicate char exists\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "s": "abcabcbb"
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "s": "bbbbb"
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "s": "pwwkew"
+        },
+        "expectedOutput": "3"
+      }
+    ]
+  },
+  {
+    "problemId": "sw_03",
+    "dagNodeId": "sliding_window",
+    "title": "Max Consecutive Ones III",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Given a binary array nums and an integer k, return the maximum number of consecutive 1s in the array if you can flip at most k 0s.",
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= k <= nums.length"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "SLIDING_WINDOW (O(n))"
+    },
+    "harnessType": "intArray_int_to_int",
+    "methodName": "longestOnes",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int longestOnes(int[] nums, int k) {\n        // Maintain window with at most k zeros using left and right\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "target": 2
+        },
+        "expectedOutput": "6"
+      },
+      {
+        "input": {
+          "nums": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "target": 3
+        },
+        "expectedOutput": "10"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            0,
+            1
+          ],
+          "target": 1
+        },
+        "expectedOutput": "3"
+      }
+    ]
+  },
+  {
+    "problemId": "sw_04",
+    "dagNodeId": "sliding_window",
+    "title": "Subarray Product Less Than K",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "description": "Given an array of positive integers nums and an integer k, return the number of contiguous subarrays where the product of all elements is strictly less than k.",
+    "constraints": [
+      "1 <= nums.length <= 3 * 10^4",
+      "1 <= nums[i] <= 1000"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "SLIDING_WINDOW (O(n))"
+    },
+    "harnessType": "intArray_int_to_int",
+    "methodName": "numSubarrayProductLessThanK",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int numSubarrayProductLessThanK(int[] nums, int k) {\n        // Multiply nums[right] and shrink left while product >= k\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            10,
+            5,
+            2,
+            6
+          ],
+          "target": 100
+        },
+        "expectedOutput": "8"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3
+          ],
+          "target": 0
+        },
+        "expectedOutput": "0"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            1,
+            1
+          ],
+          "target": 2
+        },
+        "expectedOutput": "6"
+      }
     ]
   },
   {
@@ -115,9 +958,247 @@
     "methodName": "search",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int search(int[] nums, int target) {\n        // Use low/high bounds and midpoint halving\n        return -1;\n    }\n}",
     "testCases": [
-      { "input": { "nums": [-1, 0, 3, 5, 9, 12], "target": 9 }, "expectedOutput": "4" },
-      { "input": { "nums": [-1, 0, 3, 5, 9, 12], "target": 2 }, "expectedOutput": "-1" },
-      { "input": { "nums": [5], "target": 5 }, "expectedOutput": "0" }
+      {
+        "input": {
+          "nums": [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12
+          ],
+          "target": 9
+        },
+        "expectedOutput": "4"
+      },
+      {
+        "input": {
+          "nums": [
+            -1,
+            0,
+            3,
+            5,
+            9,
+            12
+          ],
+          "target": 2
+        },
+        "expectedOutput": "-1"
+      },
+      {
+        "input": {
+          "nums": [
+            5
+          ],
+          "target": 5
+        },
+        "expectedOutput": "0"
+      }
+    ]
+  },
+  {
+    "problemId": "bs_02",
+    "dagNodeId": "binary_search",
+    "title": "Search Insert Position",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "description": "Given a sorted array of distinct integers and a target value, return the index if target is found. If not, return the index where it would be inserted in order.",
+    "constraints": [
+      "1 <= nums.length <= 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "BINARY_SEARCH (O(log n))"
+    },
+    "harnessType": "intArray_int_to_int",
+    "methodName": "searchInsert",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int searchInsert(int[] nums, int target) {\n        // Binary search lower bound\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "target": 5
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "target": 2
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "target": 7
+        },
+        "expectedOutput": "4"
+      }
+    ]
+  },
+  {
+    "problemId": "bs_03",
+    "dagNodeId": "binary_search",
+    "title": "Find Peak Element",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "A peak element is strictly greater than its neighbors. Given an array nums where nums[i] != nums[i + 1], return the index of any peak element in O(log n) time.",
+    "constraints": [
+      "1 <= nums.length <= 1000"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "BINARY_SEARCH (O(log n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "findPeakElement",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int findPeakElement(int[] nums) {\n        // Halve toward the rising slope using mid\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            1
+          ]
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            1,
+            3,
+            5,
+            6,
+            4
+          ]
+        },
+        "expectedOutput": "5"
+      },
+      {
+        "input": {
+          "nums": [
+            10
+          ]
+        },
+        "expectedOutput": "0"
+      }
+    ]
+  },
+  {
+    "problemId": "bs_04",
+    "dagNodeId": "binary_search",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "description": "Suppose a sorted array of unique elements is rotated between 1 and n times. Find and return the minimum element in O(log n) time.",
+    "constraints": [
+      "1 <= nums.length <= 5000"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "BINARY_SEARCH (O(log n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "findMin",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int findMin(int[] nums) {\n        // Compare nums[mid] with nums[high] to halve search interval\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            3,
+            4,
+            5,
+            1,
+            2
+          ]
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "nums": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ]
+        },
+        "expectedOutput": "0"
+      },
+      {
+        "input": {
+          "nums": [
+            11,
+            13,
+            15,
+            17
+          ]
+        },
+        "expectedOutput": "11"
+      }
+    ]
+  },
+  {
+    "problemId": "bs_05",
+    "dagNodeId": "binary_search",
+    "title": "Integer Square Root (Sqrt(x))",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "description": "Given a non-negative integer x, return the square root of x rounded down to the nearest integer without using built-in Math.sqrt or exponent functions.",
+    "constraints": [
+      "0 <= x <= 2^31 - 1"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "BINARY_SEARCH (O(log n))"
+    },
+    "harnessType": "int_to_int",
+    "methodName": "mySqrt",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int mySqrt(int x) {\n        // Binary search in [1, x] using (long) mid * mid <= x\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "n": 4
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "n": 8
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "n": 2147395599
+        },
+        "expectedOutput": "46339"
+      }
     ]
   },
   {
@@ -139,9 +1220,244 @@
     "methodName": "containsDuplicate",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public boolean containsDuplicate(int[] nums) {\n        // Use a HashSet or HashMap for O(n) single-pass lookup\n        return false;\n    }\n}",
     "testCases": [
-      { "input": { "nums": [1, 2, 3, 1] }, "expectedOutput": "true" },
-      { "input": { "nums": [1, 2, 3, 4] }, "expectedOutput": "false" },
-      { "input": { "nums": [1, 1, 1, 3, 3, 4, 3, 2, 4, 2] }, "expectedOutput": "true" }
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            1
+          ]
+        },
+        "expectedOutput": "true"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "expectedOutput": "false"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            1,
+            1,
+            3,
+            3,
+            4,
+            3,
+            2,
+            4,
+            2
+          ]
+        },
+        "expectedOutput": "true"
+      }
+    ]
+  },
+  {
+    "problemId": "hash_02",
+    "dagNodeId": "hash_lookup",
+    "title": "Valid Anagram",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "description": "Given two strings s and t, return true if t is an anagram of s, and false otherwise.",
+    "constraints": [
+      "1 <= s.length, t.length <= 5 * 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "GREEDY_SORTING (O(n log n))",
+      "optimal": "HASH_LOOKUP_SINGLE_PASS (O(n))"
+    },
+    "harnessType": "string_string_to_boolean",
+    "methodName": "isAnagram",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public boolean isAnagram(String s, String t) {\n        // Count character frequencies using a HashMap\n        return false;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "s": "anagram",
+          "t": "nagaram"
+        },
+        "expectedOutput": "true"
+      },
+      {
+        "input": {
+          "s": "rat",
+          "t": "car"
+        },
+        "expectedOutput": "false"
+      },
+      {
+        "input": {
+          "s": "listen",
+          "t": "silent"
+        },
+        "expectedOutput": "true"
+      }
+    ]
+  },
+  {
+    "problemId": "hash_03",
+    "dagNodeId": "hash_lookup",
+    "title": "First Unique Character in a String",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "description": "Given a string s, find the first non-repeating character in it and return its index. If it does not exist, return -1.",
+    "constraints": [
+      "1 <= s.length <= 10^5"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "HASH_LOOKUP_SINGLE_PASS (O(n))"
+    },
+    "harnessType": "string_to_int",
+    "methodName": "firstUniqChar",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int firstUniqChar(String s) {\n        // Build frequency HashMap then find first index with count 1\n        return -1;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "s": "leetcode"
+        },
+        "expectedOutput": "0"
+      },
+      {
+        "input": {
+          "s": "loveleetcode"
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "s": "aabb"
+        },
+        "expectedOutput": "-1"
+      }
+    ]
+  },
+  {
+    "problemId": "hash_04",
+    "dagNodeId": "hash_lookup",
+    "title": "Longest Consecutive Sequence",
+    "topic": "Hashing",
+    "difficulty": "Medium",
+    "description": "Given an unsorted array of integers nums, return the length of the longest consecutive elements sequence in O(n) time.",
+    "constraints": [
+      "0 <= nums.length <= 10^5"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "GREEDY_SORTING (O(n log n))",
+      "optimal": "HASH_LOOKUP_SINGLE_PASS (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "longestConsecutive",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int longestConsecutive(int[] nums) {\n        // Store numbers in a HashSet and only expand from sequence starts\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            100,
+            4,
+            200,
+            1,
+            3,
+            2
+          ]
+        },
+        "expectedOutput": "4"
+      },
+      {
+        "input": {
+          "nums": [
+            0,
+            3,
+            7,
+            2,
+            5,
+            8,
+            4,
+            6,
+            0,
+            1
+          ]
+        },
+        "expectedOutput": "9"
+      },
+      {
+        "input": {
+          "nums": [
+            9,
+            1,
+            4,
+            7,
+            3,
+            -1,
+            0,
+            5,
+            8,
+            -1,
+            6
+          ]
+        },
+        "expectedOutput": "7"
+      }
+    ]
+  },
+  {
+    "problemId": "hash_05",
+    "dagNodeId": "hash_lookup",
+    "title": "Majority Element",
+    "topic": "Hashing",
+    "difficulty": "Easy",
+    "description": "Given an array nums of size n, return the majority element (the element that appears more than floor(n / 2) times).",
+    "constraints": [
+      "1 <= nums.length <= 5 * 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "HASH_LOOKUP_SINGLE_PASS (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "majorityElement",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int majorityElement(int[] nums) {\n        // Count occurrences using HashMap\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            3,
+            2,
+            3
+          ]
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "nums": [
+            7
+          ]
+        },
+        "expectedOutput": "7"
+      }
     ]
   },
   {
@@ -150,10 +1466,9 @@
     "title": "Valid Parentheses",
     "topic": "Stack",
     "difficulty": "Easy",
-    "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string has valid, properly nested brackets.",
+    "description": "Given a string s containing just the characters (, ), {, }, [ and ], determine if the input string has valid, properly nested brackets.",
     "constraints": [
-      "1 <= s.length <= 10^4",
-      "s consists of parentheses only '()[]{}'"
+      "1 <= s.length <= 10^4"
     ],
     "canonicalPatterns": {
       "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
@@ -163,10 +1478,177 @@
     "methodName": "isValid",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public boolean isValid(String s) {\n        // Use ArrayDeque or Stack to match opening and closing brackets\n        return false;\n    }\n}",
     "testCases": [
-      { "input": { "s": "()" }, "expectedOutput": "true" },
-      { "input": { "s": "()[]{}" }, "expectedOutput": "true" },
-      { "input": { "s": "(]" }, "expectedOutput": "false" },
-      { "input": { "s": "([{}])" }, "expectedOutput": "true" }
+      {
+        "input": {
+          "s": "()"
+        },
+        "expectedOutput": "true"
+      },
+      {
+        "input": {
+          "s": "()[]{}"
+        },
+        "expectedOutput": "true"
+      },
+      {
+        "input": {
+          "s": "(]"
+        },
+        "expectedOutput": "false"
+      },
+      {
+        "input": {
+          "s": "([{}])"
+        },
+        "expectedOutput": "true"
+      }
+    ]
+  },
+  {
+    "problemId": "stk_02",
+    "dagNodeId": "stack_basics",
+    "title": "Remove All Adjacent Duplicates In String",
+    "topic": "Stack",
+    "difficulty": "Easy",
+    "description": "Repeatedly remove adjacent duplicate pairs of equal lowercase letters from string s until no more duplicates remain, and return the final string.",
+    "constraints": [
+      "1 <= s.length <= 10^5"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "STACK_LINEAR (O(n))"
+    },
+    "harnessType": "string_to_string",
+    "methodName": "removeDuplicates",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public String removeDuplicates(String s) {\n        // Push characters onto Stack/ArrayDeque and pop when matching peek\n        return \"\";\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "s": "abbaca"
+        },
+        "expectedOutput": "ca"
+      },
+      {
+        "input": {
+          "s": "azxxzy"
+        },
+        "expectedOutput": "ay"
+      },
+      {
+        "input": {
+          "s": "abc"
+        },
+        "expectedOutput": "abc"
+      }
+    ]
+  },
+  {
+    "problemId": "stk_03",
+    "dagNodeId": "stack_basics",
+    "title": "Daily Temperatures (Monotonic Stack)",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Given daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after day i to get a warmer temperature (0 if none).",
+    "constraints": [
+      "1 <= temperatures.length <= 10^5"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "STACK_LINEAR (O(n))"
+    },
+    "harnessType": "intArray_to_intArray",
+    "methodName": "dailyTemperatures",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        // Use a monotonic decreasing Stack/ArrayDeque of indices\n        return new int[temperatures.length];\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            73,
+            74,
+            75,
+            71,
+            69,
+            72,
+            76,
+            73
+          ]
+        },
+        "expectedOutput": "[1,1,4,2,1,1,0,0]"
+      },
+      {
+        "input": {
+          "nums": [
+            30,
+            40,
+            50,
+            60
+          ]
+        },
+        "expectedOutput": "[1,1,1,0]"
+      },
+      {
+        "input": {
+          "nums": [
+            30,
+            20,
+            10
+          ]
+        },
+        "expectedOutput": "[0,0,0]"
+      }
+    ]
+  },
+  {
+    "problemId": "stk_04",
+    "dagNodeId": "stack_basics",
+    "title": "Next Greater Element to the Right",
+    "topic": "Stack",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums, return an array where res[i] is the first strictly greater element to the right of nums[i], or -1 if none exists.",
+    "constraints": [
+      "1 <= nums.length <= 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "STACK_LINEAR (O(n))"
+    },
+    "harnessType": "intArray_to_intArray",
+    "methodName": "nextGreaterRight",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int[] nextGreaterRight(int[] nums) {\n        // Maintain monotonic Stack/ArrayDeque storing unresolved indices\n        return new int[nums.length];\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            4,
+            5,
+            2,
+            10,
+            8
+          ]
+        },
+        "expectedOutput": "[5,10,10,-1,-1]"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            3,
+            2,
+            4
+          ]
+        },
+        "expectedOutput": "[3,4,4,-1]"
+      },
+      {
+        "input": {
+          "nums": [
+            5,
+            4,
+            3
+          ]
+        },
+        "expectedOutput": "[-1,-1,-1]"
+      }
     ]
   },
   {
@@ -188,9 +1670,230 @@
     "methodName": "findContentChildren",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int findContentChildren(int[] g, int[] s) {\n        // Sort both arrays and greedily match smallest valid cookie\n        return 0;\n    }\n}",
     "testCases": [
-      { "input": { "g": [1, 2, 3], "s": [1, 1] }, "expectedOutput": "1" },
-      { "input": { "g": [1, 2], "s": [1, 2, 3] }, "expectedOutput": "2" },
-      { "input": { "g": [10, 9, 8, 7], "s": [5, 6, 7, 8] }, "expectedOutput": "2" }
+      {
+        "input": {
+          "g": [
+            1,
+            2,
+            3
+          ],
+          "s": [
+            1,
+            1
+          ]
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "g": [
+            1,
+            2
+          ],
+          "s": [
+            1,
+            2,
+            3
+          ]
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "g": [
+            10,
+            9,
+            8,
+            7
+          ],
+          "s": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "expectedOutput": "2"
+      }
+    ]
+  },
+  {
+    "problemId": "grd_02",
+    "dagNodeId": "greedy_sorting",
+    "title": "Array Partition (Maximize Pair Mins)",
+    "topic": "Sorting & Greedy",
+    "difficulty": "Easy",
+    "description": "Given an integer array nums of 2n integers, group them into n pairs (a_i, b_i) such that the sum of min(a_i, b_i) for all i is maximized.",
+    "constraints": [
+      "1 <= n <= 10^4",
+      "nums.length == 2 * n"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "GREEDY_SORTING (O(n log n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "arrayPairSum",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int arrayPairSum(int[] nums) {\n        // Sort and sum every element at even indices\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            4,
+            3,
+            2
+          ]
+        },
+        "expectedOutput": "4"
+      },
+      {
+        "input": {
+          "nums": [
+            6,
+            2,
+            6,
+            5,
+            1,
+            2
+          ]
+        },
+        "expectedOutput": "9"
+      },
+      {
+        "input": {
+          "nums": [
+            10,
+            1
+          ]
+        },
+        "expectedOutput": "1"
+      }
+    ]
+  },
+  {
+    "problemId": "grd_03",
+    "dagNodeId": "greedy_sorting",
+    "title": "Minimum Moves to Seat Everyone",
+    "topic": "Sorting & Greedy",
+    "difficulty": "Easy",
+    "description": "Given arrays seats and students of length n, return the minimum total number of 1-step moves required to match each student to a unique seat.",
+    "constraints": [
+      "n == seats.length == students.length",
+      "1 <= n <= 100"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "GREEDY_SORTING (O(n log n))"
+    },
+    "harnessType": "intArray_intArray_to_int",
+    "methodName": "minMovesToSeat",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int minMovesToSeat(int[] seats, int[] students) {\n        // Sort seats and students, then sum |seats[i] - students[i]|\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "g": [
+            3,
+            1,
+            5
+          ],
+          "s": [
+            2,
+            7,
+            4
+          ]
+        },
+        "expectedOutput": "4"
+      },
+      {
+        "input": {
+          "g": [
+            4,
+            1,
+            5,
+            9
+          ],
+          "s": [
+            1,
+            3,
+            2,
+            6
+          ]
+        },
+        "expectedOutput": "7"
+      },
+      {
+        "input": {
+          "g": [
+            2,
+            2,
+            6,
+            6
+          ],
+          "s": [
+            1,
+            3,
+            2,
+            6
+          ]
+        },
+        "expectedOutput": "4"
+      }
+    ]
+  },
+  {
+    "problemId": "grd_04",
+    "dagNodeId": "greedy_sorting",
+    "title": "Boats to Save People",
+    "topic": "Sorting & Greedy",
+    "difficulty": "Medium",
+    "description": "Given people weights and a boat weight limit where each boat carries at most 2 people, return the minimum number of boats needed to carry everyone.",
+    "constraints": [
+      "1 <= people.length <= 5 * 10^4",
+      "1 <= people[i] <= limit"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "TWO_POINTER_CONVERGING (O(n))"
+    },
+    "harnessType": "intArray_int_to_int",
+    "methodName": "numRescueBoats",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int numRescueBoats(int[] people, int limit) {\n        // Sort and greedily pair lightest with heaviest via two pointers\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2
+          ],
+          "target": 3
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "nums": [
+            3,
+            2,
+            2,
+            1
+          ],
+          "target": 3
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "nums": [
+            3,
+            5,
+            3,
+            4
+          ],
+          "target": 5
+        },
+        "expectedOutput": "4"
+      }
     ]
   },
   {
@@ -211,9 +1914,138 @@
     "methodName": "fib",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int fib(int n) {\n        // Base case + recursive self-call\n        return 0;\n    }\n}",
     "testCases": [
-      { "input": { "n": 2 }, "expectedOutput": "1" },
-      { "input": { "n": 5 }, "expectedOutput": "5" },
-      { "input": { "n": 10 }, "expectedOutput": "55" }
+      {
+        "input": {
+          "n": 2
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "n": 5
+        },
+        "expectedOutput": "5"
+      },
+      {
+        "input": {
+          "n": 10
+        },
+        "expectedOutput": "55"
+      }
+    ]
+  },
+  {
+    "problemId": "rec_02",
+    "dagNodeId": "recursion_basics",
+    "title": "Factorial of N (Recursive)",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "description": "Given a non-negative integer n, return n! (factorial of n) using direct recursion.",
+    "constraints": [
+      "0 <= n <= 12"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "RECURSION_DIRECT (O(n))"
+    },
+    "harnessType": "int_to_int",
+    "methodName": "factorial",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int factorial(int n) {\n        // Base case n <= 1 -> 1; else n * factorial(n - 1)\n        return 1;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "n": 0
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "n": 5
+        },
+        "expectedOutput": "120"
+      },
+      {
+        "input": {
+          "n": 7
+        },
+        "expectedOutput": "5040"
+      }
+    ]
+  },
+  {
+    "problemId": "rec_03",
+    "dagNodeId": "recursion_basics",
+    "title": "Sum of Digits (Recursive)",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "description": "Given a non-negative integer n, recursively compute and return the sum of its decimal digits.",
+    "constraints": [
+      "0 <= n <= 10^9"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "RECURSION_DIRECT (O(log n))"
+    },
+    "harnessType": "int_to_int",
+    "methodName": "sumDigits",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int sumDigits(int n) {\n        // Return n if < 10, else (n % 10) + sumDigits(n / 10)\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "n": 1234
+        },
+        "expectedOutput": "10"
+      },
+      {
+        "input": {
+          "n": 0
+        },
+        "expectedOutput": "0"
+      },
+      {
+        "input": {
+          "n": 999
+        },
+        "expectedOutput": "27"
+      }
+    ]
+  },
+  {
+    "problemId": "rec_04",
+    "dagNodeId": "recursion_basics",
+    "title": "Reverse String (Recursive)",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "description": "Given a string s, return the reversed string using direct recursion without loops.",
+    "constraints": [
+      "0 <= s.length <= 500"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BASIC_ARRAY_ITERATION (O(n))",
+      "optimal": "RECURSION_DIRECT (O(n))"
+    },
+    "harnessType": "string_to_string",
+    "methodName": "reverseString",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public String reverseString(String s) {\n        // Base case s.length() <= 1; else reverseString(s.substring(1)) + s.charAt(0)\n        return \"\";\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "s": "compyler"
+        },
+        "expectedOutput": "relypmoc"
+      },
+      {
+        "input": {
+          "s": "java"
+        },
+        "expectedOutput": "avaj"
+      },
+      {
+        "input": {
+          "s": "a"
+        },
+        "expectedOutput": "a"
+      }
     ]
   },
   {
@@ -235,9 +2067,170 @@
     "methodName": "combinationSumCount",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int combinationSumCount(int[] candidates, int target) {\n        return backtrack(candidates, target, 0);\n    }\n\n    private int backtrack(int[] candidates, int rem, int start) {\n        // Base cases + loop over candidates[start..n-1]\n        return 0;\n    }\n}",
     "testCases": [
-      { "input": { "candidates": [2, 3, 6, 7], "target": 7 }, "expectedOutput": "2" },
-      { "input": { "candidates": [2, 3, 5], "target": 8 }, "expectedOutput": "3" },
-      { "input": { "candidates": [2], "target": 1 }, "expectedOutput": "0" }
+      {
+        "input": {
+          "nums": [
+            2,
+            3,
+            6,
+            7
+          ],
+          "target": 7
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            3,
+            5
+          ],
+          "target": 8
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "nums": [
+            2
+          ],
+          "target": 1
+        },
+        "expectedOutput": "0"
+      }
+    ]
+  },
+  {
+    "problemId": "bt_02",
+    "dagNodeId": "backtracking",
+    "title": "Count All Subsets With Given Sum",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Given an array of positive integers nums and a target sum, return the number of distinct subsets (each element chosen at most once) whose elements add up to target.",
+    "constraints": [
+      "1 <= nums.length <= 20",
+      "1 <= nums[i] <= 100"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "BACKTRACKING (O(2^n))"
+    },
+    "harnessType": "intArray_int_to_int",
+    "methodName": "countSubsetsWithSum",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int countSubsetsWithSum(int[] nums, int target) {\n        return backtrack(nums, target, 0);\n    }\n\n    private int backtrack(int[] nums, int rem, int start) {\n        // Loop over choices from start and recurse\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "target": 6
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "target": 2
+        },
+        "expectedOutput": "6"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            4,
+            6
+          ],
+          "target": 5
+        },
+        "expectedOutput": "0"
+      }
+    ]
+  },
+  {
+    "problemId": "bt_03",
+    "dagNodeId": "backtracking",
+    "title": "Count Valid Parentheses Combinations",
+    "topic": "Backtracking",
+    "difficulty": "Medium",
+    "description": "Given n pairs of parentheses, use backtracking (tracking open and close counts) to return how many combinations of well-formed parentheses can be generated.",
+    "constraints": [
+      "1 <= n <= 8"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "BACKTRACKING (O(2^n))"
+    },
+    "harnessType": "int_to_int",
+    "methodName": "countParentheses",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int countParentheses(int n) {\n        List<String> res = new ArrayList<>();\n        backtrack(n, 0, 0, new StringBuilder(), res);\n        return res.size();\n    }\n\n    private void backtrack(int n, int open, int close, StringBuilder sb, List<String> res) {\n        // Choose (' or ')', recurse, and deleteCharAt\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "n": 1
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "n": 3
+        },
+        "expectedOutput": "5"
+      },
+      {
+        "input": {
+          "n": 4
+        },
+        "expectedOutput": "14"
+      }
+    ]
+  },
+  {
+    "problemId": "bt_04",
+    "dagNodeId": "backtracking",
+    "title": "N-Queens Distinct Solutions Count",
+    "topic": "Backtracking",
+    "difficulty": "Hard",
+    "description": "Given an integer n, return the number of distinct solutions to the n-queens puzzle where no two queens attack each other.",
+    "constraints": [
+      "1 <= n <= 9"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "BRUTE_FORCE_NESTED_LOOP (O(n^2))",
+      "optimal": "BACKTRACKING (O(2^n))"
+    },
+    "harnessType": "int_to_int",
+    "methodName": "totalNQueens",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int totalNQueens(int n) {\n        return solve(0, n, new HashSet<>(), new HashSet<>(), new HashSet<>());\n    }\n\n    private int solve(int row, int n, Set<Integer> cols, Set<Integer> d1, Set<Integer> d2) {\n        // Try each column, add/recurse/remove\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "n": 1
+        },
+        "expectedOutput": "1"
+      },
+      {
+        "input": {
+          "n": 4
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "n": 5
+        },
+        "expectedOutput": "10"
+      }
     ]
   },
   {
@@ -258,10 +2251,125 @@
     "methodName": "climbStairs",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int climbStairs(int n) {\n        int[] memo = new int[n + 1];\n        Arrays.fill(memo, -1);\n        return solve(n, memo);\n    }\n\n    private int solve(int n, int[] memo) {\n        // Write memoized recursive helper here\n        return 0;\n    }\n}",
     "testCases": [
-      { "input": { "n": 2 }, "expectedOutput": "2" },
-      { "input": { "n": 3 }, "expectedOutput": "3" },
-      { "input": { "n": 10 }, "expectedOutput": "89" },
-      { "input": { "n": 35 }, "expectedOutput": "14930352" }
+      {
+        "input": {
+          "n": 2
+        },
+        "expectedOutput": "2"
+      },
+      {
+        "input": {
+          "n": 3
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "n": 10
+        },
+        "expectedOutput": "89"
+      },
+      {
+        "input": {
+          "n": 35
+        },
+        "expectedOutput": "14930352"
+      }
+    ]
+  },
+  {
+    "problemId": "dp_03",
+    "dagNodeId": "memoization_dp",
+    "title": "Min Cost Climbing Stairs (Memoized)",
+    "topic": "Dynamic Programming",
+    "difficulty": "Easy",
+    "description": "Given cost[i] as the cost of the i-th step, you can climb 1 or 2 steps after paying. Starting from index 0 or 1, return the minimum cost to reach the top (past the last index).",
+    "constraints": [
+      "2 <= cost.length <= 1000",
+      "0 <= cost[i] <= 999"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "RECURSION_DIRECT (O(2^n))",
+      "optimal": "MEMOIZATION_DP (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "minCostClimbingStairs",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int minCostClimbingStairs(int[] cost) {\n        int[] memo = new int[cost.length];\n        Arrays.fill(memo, -1);\n        return Math.min(solve(0, cost, memo), solve(1, cost, memo));\n    }\n\n    private int solve(int i, int[] cost, int[] memo) {\n        // Cache memo[i] = cost[i] + Math.min(solve(i+1), solve(i+2))\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            10,
+            15,
+            20
+          ]
+        },
+        "expectedOutput": "15"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            100,
+            1,
+            1,
+            1,
+            100,
+            1,
+            1,
+            100,
+            1
+          ]
+        },
+        "expectedOutput": "6"
+      },
+      {
+        "input": {
+          "nums": [
+            5,
+            10
+          ]
+        },
+        "expectedOutput": "5"
+      }
+    ]
+  },
+  {
+    "problemId": "dp_04",
+    "dagNodeId": "memoization_dp",
+    "title": "N-th Tribonacci Number (Memoized)",
+    "topic": "Dynamic Programming",
+    "difficulty": "Easy",
+    "description": "The Tribonacci sequence T_n is defined as T_0 = 0, T_1 = 1, T_2 = 1, and T_{n+3} = T_n + T_{n+1} + T_{n+2}. Given n, return T_n using top-down memoization.",
+    "constraints": [
+      "0 <= n <= 37"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "RECURSION_DIRECT (O(2^n))",
+      "optimal": "MEMOIZATION_DP (O(n))"
+    },
+    "harnessType": "int_to_int",
+    "methodName": "tribonacci",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int tribonacci(int n) {\n        int[] memo = new int[n + 1];\n        Arrays.fill(memo, -1);\n        return solve(n, memo);\n    }\n\n    private int solve(int n, int[] memo) {\n        // Cache memo[n] = solve(n-1) + solve(n-2) + solve(n-3)\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "n": 4
+        },
+        "expectedOutput": "4"
+      },
+      {
+        "input": {
+          "n": 25
+        },
+        "expectedOutput": "1389537"
+      },
+      {
+        "input": {
+          "n": 0
+        },
+        "expectedOutput": "0"
+      }
     ]
   },
   {
@@ -283,9 +2391,180 @@
     "methodName": "rob",
     "starterCode": "import java.util.*;\n\nclass Solution {\n    public int rob(int[] nums) {\n        // Build dp[] table iteratively: dp[i] = Math.max(dp[i-1], dp[i-2] + nums[i])\n        return 0;\n    }\n}",
     "testCases": [
-      { "input": { "nums": [1, 2, 3, 1] }, "expectedOutput": "4" },
-      { "input": { "nums": [2, 7, 9, 3, 1] }, "expectedOutput": "12" },
-      { "input": { "nums": [5] }, "expectedOutput": "5" }
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            1
+          ]
+        },
+        "expectedOutput": "4"
+      },
+      {
+        "input": {
+          "nums": [
+            2,
+            7,
+            9,
+            3,
+            1
+          ]
+        },
+        "expectedOutput": "12"
+      },
+      {
+        "input": {
+          "nums": [
+            5
+          ]
+        },
+        "expectedOutput": "5"
+      }
+    ]
+  },
+  {
+    "problemId": "dp_05",
+    "dagNodeId": "tabulation_dp",
+    "title": "House Robber II (Circular Street)",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "All houses are arranged in a circle (the first and last houses are adjacent). Return the maximum money you can rob tonight without alerting police.",
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "0 <= nums[i] <= 1000"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "RECURSION_DIRECT (O(2^n))",
+      "optimal": "TABULATION_DP (O(n))"
+    },
+    "harnessType": "intArray_to_int",
+    "methodName": "robCircular",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int robCircular(int[] nums) {\n        // Compare DP tabulation on [0..n-2] vs [1..n-1]\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            2,
+            3,
+            2
+          ]
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            1
+          ]
+        },
+        "expectedOutput": "4"
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3
+          ]
+        },
+        "expectedOutput": "3"
+      }
+    ]
+  },
+  {
+    "problemId": "dp_06",
+    "dagNodeId": "tabulation_dp",
+    "title": "Coin Change (Minimum Coins)",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Given coin denominations coins[] and an integer amount, return the fewest number of coins needed to make up that amount, or -1 if impossible.",
+    "constraints": [
+      "1 <= coins.length <= 12",
+      "0 <= amount <= 10^4"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "RECURSION_DIRECT (O(2^n))",
+      "optimal": "TABULATION_DP (O(n))"
+    },
+    "harnessType": "intArray_int_to_int",
+    "methodName": "coinChange",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int coinChange(int[] coins, int amount) {\n        // Bottom-up dp[a] = Math.min(dp[a], dp[a - coin] + 1)\n        return -1;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            5
+          ],
+          "target": 11
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "nums": [
+            2
+          ],
+          "target": 3
+        },
+        "expectedOutput": "-1"
+      },
+      {
+        "input": {
+          "nums": [
+            1
+          ],
+          "target": 0
+        },
+        "expectedOutput": "0"
+      }
+    ]
+  },
+  {
+    "problemId": "dp_07",
+    "dagNodeId": "tabulation_dp",
+    "title": "Unique Paths in m x n Grid",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "A robot starts at top-left (0, 0) of an m x n grid and can only move down or right. Return the number of unique paths to reach bottom-right (m - 1, n - 1).",
+    "constraints": [
+      "1 <= m, n <= 20"
+    ],
+    "canonicalPatterns": {
+      "suboptimal": "RECURSION_DIRECT (O(2^n))",
+      "optimal": "TABULATION_DP (O(n))"
+    },
+    "harnessType": "int_int_to_int",
+    "methodName": "uniquePaths",
+    "starterCode": "import java.util.*;\n\nclass Solution {\n    public int uniquePaths(int m, int n) {\n        // Build 2D or 1D dp[] table: dp[j] += dp[j - 1]\n        return 0;\n    }\n}",
+    "testCases": [
+      {
+        "input": {
+          "a": 3,
+          "b": 7
+        },
+        "expectedOutput": "28"
+      },
+      {
+        "input": {
+          "a": 3,
+          "b": 2
+        },
+        "expectedOutput": "3"
+      },
+      {
+        "input": {
+          "a": 1,
+          "b": 1
+        },
+        "expectedOutput": "1"
+      }
     ]
   }
 ]

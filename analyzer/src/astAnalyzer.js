@@ -235,6 +235,39 @@ function detectArrayRecurrencePattern(bodyNode) {
         };
       }
     }
+
+    // Style 2 Prefix Sum: running scalar accumulator (`sum += ...` / `sum = sum + ...`) written into `res[i] = sum`
+    const { incremented } = extractPointerUpdates(loop);
+    const nonIndexAccumulators = new Set();
+    for (const v of incremented) {
+      // Exclude simple loop index `i++`
+      const isSimplePlusPlus = findNodes(loop, (n) => {
+        if (n.type !== 'update_expression') return false;
+        return n.text.includes(v);
+      }).length > 0;
+      if (!isSimplePlusPlus) {
+        nonIndexAccumulators.add(v);
+      }
+    }
+
+    if (nonIndexAccumulators.size > 0) {
+      for (const assign of assignments) {
+        const left = assign.childForFieldName('left');
+        const right = assign.childForFieldName('right');
+        if (!left || left.type !== 'array_access' || !right) continue;
+        const arrNode = left.childForFieldName('array');
+        if (!arrNode) continue;
+        for (const acc of nonIndexAccumulators) {
+          if (new RegExp(`\\b${acc}\\b`).test(right.text)) {
+            return {
+              type: 'PREFIX_SUM',
+              arrayName: arrNode.text,
+              line: assign.startPosition.row + 1,
+            };
+          }
+        }
+      }
+    }
   }
   return null;
 }

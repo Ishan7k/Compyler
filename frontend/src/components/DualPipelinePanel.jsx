@@ -81,32 +81,32 @@ export default function DualPipelinePanel({
   const showStructural = Boolean(structural && mastery) && (outputTab === 'both' || outputTab === 'structural');
 
   return (
-    <div className="h-full flex flex-col bg-slate-950 overflow-hidden">
+    <div className="h-full flex flex-col bg-[#080a0f] overflow-hidden">
       {/* Compact Header Tabs */}
-      <div className="h-9 px-3 border-b border-slate-800/90 bg-slate-900/70 flex items-center justify-between gap-2 shrink-0">
+      <div className="h-9 px-3 border-b border-white/[0.07] bg-[#0e1118] flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-1">
           {structural ? (
             <>
               <button
                 onClick={() => setOutputTab('both')}
-                className={`px-2.5 py-1 rounded text-[11px] font-medium transition cursor-pointer ${
-                  outputTab === 'both' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
+                  outputTab === 'both' ? 'bg-white/[0.1] text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 Overview
               </button>
               <button
                 onClick={() => setOutputTab('functional')}
-                className={`px-2.5 py-1 rounded text-[11px] font-medium transition cursor-pointer ${
-                  outputTab === 'functional' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
+                  outputTab === 'functional' ? 'bg-white/[0.1] text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 Test Cases ({functional.passedCount}/{functional.totalCount})
               </button>
               <button
                 onClick={() => setOutputTab('structural')}
-                className={`px-2.5 py-1 rounded text-[11px] font-medium transition cursor-pointer ${
-                  outputTab === 'structural' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
+                  outputTab === 'structural' ? 'bg-white/[0.1] text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 AST Analysis
@@ -252,10 +252,10 @@ export default function DualPipelinePanel({
                   <div className="text-[10px] uppercase text-slate-500 font-semibold">
                     Detected Pattern
                   </div>
-                  <div className="text-xs font-mono font-semibold text-indigo-300 mt-0.5 truncate">
-                    {structural.patternId}
+                  <div className="text-xs font-semibold text-indigo-300 mt-0.5 truncate">
+                    {structural.displayName}
                   </div>
-                  <div className="text-[11px] text-slate-400">{structural.displayName}</div>
+                  <div className="text-[10px] text-slate-500">AST Classified</div>
                 </div>
                 <div className="bg-slate-950 border border-slate-800 rounded-lg p-2.5">
                   <div className="text-[10px] uppercase text-slate-500 font-semibold">
